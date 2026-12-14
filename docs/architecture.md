@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   subgraph Browser
-    W[Wallet / dApp] --> EK[Ephemeral ed25519 key<br/>nonce = Poseidon2(eph_pk, expiry, randomness)]
+    W[Wallet / dApp] --> EK["Ephemeral ed25519 key<br/>nonce = Poseidon2(eph_pk, expiry, randomness)"]
     W --> PW[prover-web<br/>Noir + bb.js, own workers]
   end
   W -- redirect, nonce --> P[OIDC provider<br/>Google, Facebook, Dev Test Issuer]
@@ -15,7 +15,7 @@ flowchart LR
   A --> V[zk_verifier<br/>UltraHonk]
   A --> G[jwk_registry]
   A --> F[sesame_factory<br/>create + identity index]
-  WA[3 watchers] -- JWKS fingerprints, 2-of-3 votes --> G
+  WA[3 watchers] -->|"JWKS fingerprints, 2-of-3 votes"| G
   WA -- poll --> P
 ```
 
