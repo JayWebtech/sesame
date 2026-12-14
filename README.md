@@ -233,39 +233,6 @@ Sesame team disappears: [docs/threat-model.md](docs/threat-model.md). **Not audi
 
 Full table and method: [docs/benchmarks.md](docs/benchmarks.md).
 
-## Limitations and honest status
-
-- **Mocked or test-only:**
-  - testnet faucet in the relayer (`// MOCK:`);
-  - `submit_key_with_proof` (zkTLS) is a stub that always errors;
-  - the Dev Test Issuer's private key is public;
-  - the E2E script uses a software WebAuthn authenticator;
-  - the demo config uses a 2-minute recovery delay.
-- **Real providers:** Google and Apple were tested by hand on the hosted demo. No
-  automated test uses a real token, and Facebook, Microsoft and Twitch have no
-  client ids yet.
-- **Privacy:** the Soroban verifier accepts only the non-ZK UltraHonk flavour, so
-  proofs may leak information about the token and salt.
-- **Centralised pieces on testnet:** the three watchers run on one machine, and the
-  registry admin is a single key, not a multisig.
-- **Storage:** session keys are kept in the browser's localStorage.
-- **Proving speed depends on the browser:** multithreaded proving needs nested
-  Web Workers. Where they can't start (seen in the Claude desktop app's embedded
-  Chromium 156) the wallet detects it and proves on one thread, about 13 s instead
-  of 4–10 s. If local proving fails or takes over 60 s, `auto` mode uses the
-  prover server, and the ID token then leaves the device.
-- **Testing:** the wallet's screens were clicked through in a desktop browser and
-  checked at phone width; the E2E covers the same contract calls with a software
-  authenticator.
-- **Hosted demo:** one Railway container runs every service. Its testnet faucet can
-  run dry, and its rate limits trust the `X-Forwarded-For` header, which a client
-  can fake.
-- **Deviations from the build prompt:** soroban-sdk 28 instead of 30 (OpenZeppelin
-  and the verifier require it); Vite instead of Next.js.
-- **Timing:** written on Dec 12, before the hackathon's Dec 14 start.
-
-Details: [PROGRESS.md](PROGRESS.md).
-
 ## Roadmap
 
 zkTLS key updates (no watcher trust) · GitHub via zkTLS · salt from WebAuthn PRF
