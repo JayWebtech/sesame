@@ -33,7 +33,7 @@ docs/                 architecture, providers, threat model, benchmarks, deploym
 pnpm install
 pnpm build                 # packages/* and services/kit (consumed from dist/)
 pnpm test                  # every TS package (circuit tests need nargo + bb)
-cargo build -p sesame_account --target wasm32v1-none --release   # factory tests import it
+stellar contract build --package sesame-account   # factory tests import its WASM
 cargo test --workspace
 pnpm demo:seed             # local relayer key + salt secret in .env.testnet.local, funded by Friendbot
 pnpm demo                  # wallet :3000, dApp :3001, services :4000-4400
