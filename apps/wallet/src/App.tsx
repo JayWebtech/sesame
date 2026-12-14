@@ -68,7 +68,7 @@ export function App() {
           </Link>
           {welcome && (
             <nav className="hidden items-center gap-1 md:flex" aria-label="About Sesame">
-              {([["#how", "How it works"], ["#security", "Security"], ["#tech", "Under the hood"], [REPO_URL, "GitHub"]] as const).map(([href, label]) => (
+              {([["#why", "Why Sesame"], ["#how", "How it works"], ["#security", "Security"], ["#tech", "Under the hood"], [REPO_URL, "GitHub"]] as const).map(([href, label]) => (
                 <a key={href} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="rounded-md px-3 py-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground hover:no-underline">{label}</a>
               ))}

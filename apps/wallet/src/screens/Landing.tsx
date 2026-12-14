@@ -13,7 +13,7 @@ export function LandingSections() {
 
   return (
     <>
-      <Section id="why" title="Wallets make you pick: easy to use, or safe to lose" intro="Most people never get past the first screen of a crypto wallet. The ones who do carry a risk they can't see.">
+      <Section id="why" title="Wallets make you pick: easy to use, or safe to lose" intro="Today a wallet hands you twelve words to guard, ties you to one company's cloud, or keeps your key for you. Sesame removes that choice.">
         <div className="grid overflow-hidden rounded-lg border md:grid-cols-2">
           <div className="flex flex-col gap-6 p-6 md:p-8">
             <h3 className="text-xl font-normal">The problem</h3>
