@@ -1,0 +1,84 @@
+{
+  "T0": "1800000000",
+  "note": "TEST ONLY fixtures signed by throwaway dev-issuer keys",
+  "alice_a_1": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "sesame-wallet-dev",
+    "sub": "alice",
+    "kid": "dev-a-1",
+    "ephPub": "cbd9f9db9bf1911cc8974c9b98fbbd39dec03cc4e36c4ba8cccda03c311686ce",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  },
+  "alice_a_2": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "sesame-wallet-dev",
+    "sub": "alice",
+    "kid": "dev-a-1",
+    "ephPub": "e17905cad21b1ac07671d971610a48151ce8a52fd6baac17db9211002f3f48cf",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  },
+  "alice_a_3": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "sesame-wallet-dev",
+    "sub": "alice",
+    "kid": "dev-a-1",
+    "ephPub": "39d8c4d3aaa27707f3b8896f922a8ba1765c354a21dd152f9c99acbd8f218849",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  },
+  "alice_a_long": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "sesame-wallet-dev",
+    "sub": "alice",
+    "kid": "dev-a-1",
+    "ephPub": "bfa9f26227fafe14522491c1ed1af5ca4b90e57ba68b93a5fc3e8c4e38770a45",
+    "maxValidUntil": "1803456000",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  },
+  "alice_a_otheraud": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "evil-client",
+    "sub": "alice",
+    "kid": "dev-a-1",
+    "ephPub": "31fae6248d049faf4bc3cc0e8e53e9bafa9a72cb7732e1c931313ab5aaafb6a6",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  },
+  "alice_b_1": {
+    "iss": "https://dev-oidc-2.sesame.local",
+    "aud": "sesame-wallet-dev-2",
+    "sub": "alice-b",
+    "kid": "dev-b-1",
+    "ephPub": "3ceccc2890a4096b74b7e02954649bd74ab1572a9a9337270807925bdd757849",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "2118129f359e13fa77bd382cacec725a4592d1ce18eb8386e89a611f4986e32b",
+    "fingerprint": "22d08ba2819ed384424eeb804ec58480a6330b7f0772aa93dbb2f1ef2470bae8"
+  },
+  "alice_b_2": {
+    "iss": "https://dev-oidc-2.sesame.local",
+    "aud": "sesame-wallet-dev-2",
+    "sub": "alice-b",
+    "kid": "dev-b-1",
+    "ephPub": "e43248ecd5f40c09faffdcee1cd28d8aae18f3925158528dc95d3b791042abf5",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "2118129f359e13fa77bd382cacec725a4592d1ce18eb8386e89a611f4986e32b",
+    "fingerprint": "22d08ba2819ed384424eeb804ec58480a6330b7f0772aa93dbb2f1ef2470bae8"
+  },
+  "mallory_a_1": {
+    "iss": "https://dev-oidc.sesame.local",
+    "aud": "sesame-wallet-dev",
+    "sub": "mallory",
+    "kid": "dev-a-1",
+    "ephPub": "2bd827133244c6d5f18ddbdc0b34f9abf306e0aab4c35f4a3da7a1c9690ab2c5",
+    "maxValidUntil": "1800003600",
+    "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+    "fingerprint": "2f16776540f78af6e3d2fc917c66568ebe0767e9d253dfa0e9f3c1615d62246d"
+  }
+}

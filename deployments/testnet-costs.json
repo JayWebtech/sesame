@@ -1,0 +1,54 @@
+{
+  "upload verifier_webauthn": {
+    "hash": "5d264c6991f1698198b633af56db922e76d07b365d86b2033065cd95a700c65d",
+    "resourceFee": "29715252"
+  },
+  "deploy verifier_webauthn": {
+    "hash": "278ebadfe76068fdf393c2945ee6cfb241ba4b18891768e1e74264fff69b26de",
+    "resourceFee": "40097"
+  },
+  "upload verifier_ed25519": {
+    "hash": "488ca20f60ce77fa1248071c5367325cde8dfb0338506127a58c75ae30004265",
+    "resourceFee": "9410"
+  },
+  "deploy verifier_ed25519": {
+    "hash": "4eb9f00a1792b35a14a674f012f3992af8b7bfdfbf9db7fcea67f85f215a52cc",
+    "resourceFee": "40055"
+  },
+  "upload policy_spending_limit": {
+    "hash": "3646b823b336a2adb325a25bddcb6f12381c81b396bc46b7432ec2772c9d0b00",
+    "resourceFee": "24051008"
+  },
+  "deploy policy_spending_limit": {
+    "hash": "5e154564d360175b1576a9bf97610338602409e8aa64b48adbf383e4b43021bf",
+    "resourceFee": "40135"
+  },
+  "upload jwk_registry": {
+    "hash": "42b8b1fc54f11252bc64ae49add14eaa0013a4509ad6f27d0519eec41d93f508",
+    "resourceFee": "33543445"
+  },
+  "deploy jwk_registry": {
+    "hash": "b4d9557fc9b26e183e011c4600c42be8eac184737fb45d8b327f34f851a0914b",
+    "resourceFee": "160693"
+  },
+  "upload zk_verifier": {
+    "hash": "0b7fc877ad82c7db1a8a31fb4db1bcf1125c6ef17a3aa4c6abd604048273941e",
+    "resourceFee": "54627870"
+  },
+  "deploy zk_verifier": {
+    "hash": "36f89304db064188e2b3a94cfb2edd58fc7c75324fbeed23beb04f2f5f69b1d8",
+    "resourceFee": "574480"
+  },
+  "upload sesame_account": {
+    "hash": "fb19e0900775f819a49ddb0a1c7144de2517219b50618ca7459c4441444de935",
+    "resourceFee": "102987894"
+  },
+  "upload sesame_factory": {
+    "hash": "1c1bd5274128247e33932b3ff426ce2d357f4f9d0863d8441ca681b39ae13878",
+    "resourceFee": "19824185"
+  },
+  "deploy sesame_factory": {
+    "hash": "f9290cf55bfc119b67691d1c0927cbf8cec200834b5dc3d3354e523d1937ba20",
+    "resourceFee": "303749"
+  }
+}

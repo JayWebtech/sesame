@@ -1,0 +1,14 @@
+{
+  "name": "@sesame/salt-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "tsx src/main.ts", "test": "vitest run", "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": {
+    "@sesame/providers": "workspace:*",
+    "@sesame/service-kit": "workspace:*",
+    "jose": "^6.3.1",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": { "@sesame/dev-oidc": "workspace:*", "@types/node": "^24.19.5", "typescript": "~5.9.3", "vitest": "^3.2.7" }
+}

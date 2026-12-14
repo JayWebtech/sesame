@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from "react";
+import { parseAuthResponse } from "@sesame/providers";
+import type { LoginProof } from "@sesame/sdk";
+import { Progress, useTask } from "../components/ui.js";
+import { owner, proveLogin, sesame, storeSession, takePendingLogin, tracked } from "../lib/client.js";
+import { fromHex } from "../lib/hex.js";
+import { getState, setState } from "../lib/store.js";
+import { navigate } from "../router.js";
+
+/** Finishes a provider redirect: proof first, then the intent's on-chain step. */
+export function Callback() {
+  const task = useTask();
+  const started = useRef(false);
+  const [needsPasskey, setNeedsPasskey] = useState<{ lp: LoginProof; provider: string } | null>(null);
+  const [message, setMessage] = useState<string>();
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const { idToken, state, error } = parseAuthResponse(location.href);
+    history.replaceState(null, "", "/callback"); // drop the token from the address bar
+    let pending: ReturnType<typeof takePendingLogin>;
+    try {
+      if (error) throw new Error(`The provider said: ${error}`);
+      if (!idToken) throw new Error("The provider didn't return an ID token.");
+      pending = takePendingLogin(state);
+      if (!pending) throw new Error("No sign-in was in progress in this tab. Start again.");
+    } catch (e) {
+      setMessage((e as Error).message);
+      return;
+    }
+    const p = pending;
+    let lp: LoginProof;
+    void task.run([
+      { label: "Prove your sign-in without revealing it", run: async (status) => (lp = await proveLogin(idToken!, p.ephemeral, p.provider, status)) },
+      ...(p.intent === "signin" ? [
+        { label: "Find your wallet", run: async () => {
+          const account = await sesame.lookup(lp.issuerHash, lp.addressSeed);
+          if (!account) throw new Error("No wallet is linked to this sign-in yet. Create a wallet, then link this provider under Providers.");
+          setState({ account });
+        } },
+        { label: "Open a limited session", run: async () => {
+          const r = await tracked("Signed in (session)", () => sesame.activateSession(getState().account!, lp));
+          storeSession(lp, r.ruleId, p.provider);
+          navigate("/");
+        } },
+      ] : []),
+      ...(p.intent === "link" ? [
+        { label: "Ready to link", run: async () => setNeedsPasskey({ lp, provider: p.provider }) },
+      ] : []),
+      ...(p.intent === "recover" ? [
+        { label: "Find your wallet", run: async () => {
+          const account = await sesame.lookup(lp.issuerHash, lp.addressSeed);
+          if (!account) throw new Error("No wallet is linked to this sign-in. Try another provider you linked.");
+          setState({ account });
+        } },
+        { label: "Start the recovery waiting period", run: async () => {
+          const np = getState().recoveryPasskey;
+          if (!np) throw new Error("The new passkey for this recovery is missing. Start the recovery again.");
+          await tracked("Recovery started", () => sesame.startRecovery(getState().account!, fromHex(np.publicKey), lp));
+          navigate("/recovery");
+        } },
+      ] : []),
+      ...(p.intent === "approve" ? [
+        { label: "Approve the recovery", run: async () => {
+          const pr = await sesame.pendingRecovery(p.account!);
+          if (!pr) throw new Error("There's no recovery to approve.");
+          await tracked("Recovery approved", () => sesame.approveRecoveryWithIdentity(p.account!, new Uint8Array(pr.new_passkey), lp));
+          navigate("/recovery");
+        } },
+      ] : []),
+      ...(p.intent === "cancel" ? [
+        { label: "Cancel the recovery", run: async () => {
+          await tracked("Recovery cancelled", () => sesame.cancelRecoveryWithIdentity(p.account!, lp));
+          navigate("/recovery");
+        } },
+      ] : []),
+    ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const link = (lp: LoginProof) =>
+    task.run([
+      { label: "Confirm with your passkey", run: async () => tracked("Provider linked", async () => sesame.linkIdentity(await owner(), lp)) },
+      { label: "Done", run: async () => {
+        setState((s) => ({ saltKit: [...s.saltKit, { provider: needsPasskey!.provider as never, iss: lp.claims.iss, aud: lp.claims.aud, salt: "0x" + lp.salt.toString(16) }] }));
+        navigate("/providers");
+      } },
+    ]);
+
+  return (
+    <div className="stack">
+      <h2>Finishing sign-in</h2>
+      <section className="panel stack">
+        {message && <p className="error" role="alert">{message}</p>}
+        <Progress steps={task.steps} error={task.error} />
+        {needsPasskey && !task.busy && (
+          <button className="btn block" onClick={() => link(needsPasskey.lp)}>Link with your passkey</button>
+        )}
+        <p className="small muted">Your ID token stays on this device unless proving falls back to the Sesame prover server.</p>
+      </section>
+    </div>
+  );
+}

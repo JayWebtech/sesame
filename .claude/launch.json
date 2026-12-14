@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wallet",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@sesame/wallet", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "demo-dapp",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@sesame/demo-dapp", "dev"],
+      "port": 3001
+    }
+  ]
+}

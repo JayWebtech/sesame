@@ -1,0 +1,50 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust 1.97.1 with wasm32v1-none
+        run: rustup toolchain install 1.97.1 --profile minimal --target wasm32v1-none && rustup default 1.97.1
+      # the factory tests import the account WASM, so build it first
+      - run: cargo build -p sesame_account --target wasm32v1-none --release
+      - run: cargo test --workspace
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      # circuit and prover tests need nargo/bb: see the circuit job
+      - run: pnpm -r --filter '!@sesame/circuit' --filter '!@sesame/prover-server' --if-present test
+
+  circuit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - name: nargo 1.0.0-beta.9 and bb 0.87.0 (official installers)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/noir-lang/noirup/refs/heads/main/install | bash
+          curl -fsSL https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/heads/master/barretenberg/bbup/install | bash
+          ~/.nargo/bin/noirup -v 1.0.0-beta.9
+          ~/.bb/bbup -v 0.87.0 || ~/.bb/bin/bbup -v 0.87.0
+          echo "$HOME/.nargo/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.bb/bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: compiled circuit matches the committed artifact
+        run: cd circuits/oidc_jwt && cp target/oidc_jwt.json /tmp/committed.json && nargo compile && node -e 'const a=require("/tmp/committed.json"),b=require("./target/oidc_jwt.json");process.exit(a.bytecode===b.bytecode?0:1)'
+      - run: pnpm --filter @sesame/circuit test
+      - run: pnpm --filter @sesame/prover-server test

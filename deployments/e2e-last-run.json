@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-12T06:20:48.601Z",
+  "account": "CAUHK4GA7FCHXUQAYH3Y2VJ3FO45PJEVJLG4SIXW6CY2KZKAIM3T4FBN",
+  "results": [
+    {
+      "step": "create_account",
+      "ms": 7419,
+      "tx": "5a722af88139cbef65fb89f35a222ab6cd9025067ae5ae6adaaad257b40b0279",
+      "resourceFee": "1022685",
+      "cpuInsns": 3618791
+    },
+    {
+      "step": "faucet (testnet MOCK)",
+      "ms": 4907,
+      "tx": "8945be486b15b1f06341d4c5b17da623bafe6ea9e4913712349b7c2352043bde"
+    },
+    {
+      "step": "prove login #1 (server, native bb)",
+      "ms": 2246
+    },
+    {
+      "step": "link_identity",
+      "ms": 8190,
+      "tx": "76fd953ef63f62ae7b51fadf63b59a5574868e6150d625a7620580b226007bd4",
+      "resourceFee": "2756850",
+      "cpuInsns": 101042025
+    },
+    {
+      "step": "prove login #2",
+      "ms": 2049
+    },
+    {
+      "step": "activate_session",
+      "ms": 7825,
+      "tx": "2547535c8e02edaa11110eee80be276ff0e476d4c106493a9b4f9097a61fff6f",
+      "resourceFee": "848350",
+      "cpuInsns": 95531893
+    },
+    {
+      "step": "session transfer 1 XLM",
+      "ms": 3656,
+      "tx": "8c3564510f95b474c6493d3adc4ee9a6c173aad531a5069e8a120fed1f119a1d",
+      "resourceFee": "1178516",
+      "cpuInsns": 3644682
+    },
+    {
+      "step": "replayed proof",
+      "rejected": "107"
+    },
+    {
+      "step": "session over spend limit",
+      "rejected": "/Error\\(Auth, InvalidAction\\)/"
+    },
+    {
+      "step": "prove login (recovery attempt)",
+      "ms": 2033
+    },
+    {
+      "step": "start_recovery (to be cancelled)",
+      "ms": 7078,
+      "tx": "e06af711f79a09b5826c5861f7ed8170a42409daf92cc9be171eefc85f67cbbd",
+      "resourceFee": "568940",
+      "cpuInsns": 95137640
+    },
+    {
+      "step": "cancel_recovery by passkey",
+      "ms": 4911,
+      "tx": "c03371781d981f3b005e1cfe240a85a6bf8e545d05bed3f25af7d22d0a032cac",
+      "resourceFee": "15411",
+      "cpuInsns": 6387642
+    },
+    {
+      "step": "prove login #3",
+      "ms": 2068
+    },
+    {
+      "step": "start_recovery",
+      "ms": 8366,
+      "tx": "b87e867701998f768772f33cadba804426fbea944fcd65492cc8367ff6835822",
+      "resourceFee": "568750",
+      "cpuInsns": 95137640
+    },
+    {
+      "step": "finalize before delay",
+      "rejected": "114"
+    },
+    {
+      "step": "finalize_recovery",
+      "ms": 3806,
+      "tx": "08e6ba4a6f8e59d5a697933b06a97a6b5574c33bedbdef839793037760c36262",
+      "resourceFee": "243593",
+      "cpuInsns": 3961819
+    },
+    {
+      "step": "add_guardian with new passkey",
+      "ms": 4977,
+      "tx": "b8d929cfaa40a892b2cf7bc8a8e167a0dd427694acc99e1823efcee31a83f238",
+      "resourceFee": "681514",
+      "cpuInsns": 6311456
+    },
+    {
+      "step": "passkey payment 2 XLM",
+      "ms": 4928,
+      "tx": "5f270e40b26d09c48a2d9393a35d28f2d9cf1ad4b014d5399b8c0f481a2d56d1",
+      "resourceFee": "17687",
+      "cpuInsns": 5626154
+    }
+  ]
+}

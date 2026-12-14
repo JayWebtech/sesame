@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+target
+.env
+.env.*
+!.env.example
+*.secrets*
+services/dev-oidc/data
+data
+circuits/oidc_jwt/target/*
+!circuits/oidc_jwt/target/oidc_jwt.json
+circuits/oidc_jwt/out
+.claude

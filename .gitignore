@@ -1,0 +1,26 @@
+# build output
+/target/
+circuits/oidc_jwt/target/*
+!circuits/oidc_jwt/target/oidc_jwt.json
+node_modules/
+dist/
+circuits/oidc_jwt/out/
+circuits/oidc_jwt/Prover.toml
+apps/*/dist/
+apps/*/public/circuit/
+.vite/
+
+# secrets and local state (never commit)
+.env
+.env.*
+!.env.example
+*.secrets*
+services/dev-oidc/data/
+data/
+
+# real tokens must never land in fixtures
+**/real-tokens/
+*.jwt
+
+.DS_Store
+*.log

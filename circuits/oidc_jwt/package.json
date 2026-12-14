@@ -1,0 +1,23 @@
+{
+  "name": "@sesame/circuit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "fixtures": "tsx scripts/make-fixtures.ts",
+    "bench": "tsx scripts/bench-prove.ts"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "0.87.0",
+    "@noir-lang/noir_js": "1.0.0-beta.9",
+    "@sesame/crypto-utils": "workspace:*",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

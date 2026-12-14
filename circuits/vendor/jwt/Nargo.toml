@@ -1,0 +1,16 @@
+# Vendored from https://github.com/zkemail/noir-jwt @ v0.5.1 (MIT, see LICENSE).
+# Only the dependency tags changed: upstream v0.5.1 targets Noir beta.11, but the
+# Soroban UltraHonk verifier requires Noir 1.0.0-beta.9 + bb 0.87.0, so we use the
+# newest dependency releases that compile on beta.9. See docs/spikes.md.
+[package]
+name = "jwt"
+type = "lib"
+version = "0.5.1-sesame"
+authors = ["saleel"]
+
+[dependencies]
+rsa = { git = "https://github.com/zkpassport/noir_rsa", tag = "v0.9.0" }
+sha256 = { git = "https://github.com/noir-lang/sha256", tag = "v0.1.4" }
+base64 = { git = "https://github.com/noir-lang/noir_base64", tag = "v0.4.2" }
+string_search = { git = "https://github.com/noir-lang/noir_string_search", tag = "v0.3.3" }
+bignum = { git = "https://github.com/noir-lang/noir-bignum", tag = "v0.7.3" }

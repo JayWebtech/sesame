@@ -1,0 +1,19 @@
+{
+  "name": "@sesame/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@sesame/crypto-utils": "workspace:*",
+    "@sesame/dev-oidc": "workspace:*",
+    "@sesame/prover-server": "workspace:*",
+    "@sesame/providers": "workspace:*",
+    "@sesame/relayer": "workspace:*",
+    "@sesame/salt-service": "workspace:*",
+    "@sesame/sdk": "workspace:*",
+    "@sesame/watcher": "workspace:*",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "dotenv": "^17.2.0"
+  },
+  "devDependencies": { "@types/node": "^24.19.5", "tsx": "^4.23.15", "typescript": "~5.9.3" }
+}

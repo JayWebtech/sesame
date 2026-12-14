@@ -1,0 +1,14 @@
+{
+  "name": "@sesame/prover-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "In-browser UltraHonk (keccak) prover (bb.js, multithreaded when the browser allows), with server fallback. Consumed as TS source by Vite apps.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": {
+    "@aztec/bb.js": "0.87.0",
+    "@noir-lang/noir_js": "1.0.0-beta.9"
+  },
+  "devDependencies": { "typescript": "~5.9.3" }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "sesame",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' --filter './services/kit' build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "circuit:build": "bash scripts/build-circuit.sh",
+    "contracts:build": "stellar contract build",
+    "contracts:test": "cargo test --workspace",
+    "deploy:testnet": "tsx scripts/deploy-testnet.ts",
+    "e2e": "tsx scripts/e2e.ts",
+    "demo": "bash scripts/demo.sh",
+    "demo:seed": "tsx scripts/demo-seed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

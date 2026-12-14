@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - circuits/oidc_jwt
+  - services/*
+  - apps/*
+  - scripts
+onlyBuiltDependencies:
+  - esbuild

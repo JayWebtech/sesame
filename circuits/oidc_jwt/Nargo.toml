@@ -1,0 +1,9 @@
+[package]
+name = "oidc_jwt"
+type = "bin"
+authors = ["Sesame"]
+# Pinned toolchain: nargo 1.0.0-beta.9 + bb 0.87.0 (required by ultrahonk_soroban_verifier 0.1.1).
+
+[dependencies]
+jwt = { path = "../vendor/jwt" }
+poseidon = { tag = "v0.2.6", git = "https://github.com/noir-lang/poseidon" }

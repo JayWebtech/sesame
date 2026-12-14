@@ -1,0 +1,43 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-12T06:07:43.318Z",
+  "deployer": "GDM27N4F62MCWAI3TERLLYUID5DJ7N2WZYLZ2O2MHJQRIWROT52USJQV",
+  "contracts": {
+    "jwkRegistry": "CBCFWPRHWWEXPFZY742YB7FPWVUYSNLZ5R4N7S2LZISXK6A4RIG36VWF",
+    "zkVerifier": "CCAZJ5ZI6ZKSODTVQ3SU6DIPL2TJ6I53ZN2LEPLPKEBJQWWODXTCBCDT",
+    "factory": "CDBITWXXSJ23WOSGLC3HTBVMY6JATBVIIR6VRH3CQM6OXGIJ7UESJPOS",
+    "webauthnVerifier": "CCHU3EHON2YC2NPFL6XVQZH46PF3FWS5J4LCAS7R65KUTUBZJ6UEBPYB",
+    "ed25519Verifier": "CAD2QQDRMVJPMJ6YKUNQNAFD5G67CQLDRBFGN7BOH7UDN7RDXKV2RYYT",
+    "spendingLimitPolicy": "CBZYEGVYXGWZT6OMAIE5YZ5WJJEAWV5FAVYMGEHMFRM77J746CSLYSRV",
+    "sessionToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "accountWasmHash": "968ca75bb92cb109d4a32a489f1409213af8ece3180ce88daaa91ea2fd353c16",
+  "watchers": [
+    "GC6A5OKMHFYRKBOYAOPNEOE4ZI4Q3546XV6U3ITMCKBJNASFJTUAC2G2",
+    "GC3NXGBJZFOSSQZMJ4UA4DDOLTF5W77PDDGFE43AWLBDS3L23ZL7YYGN",
+    "GDH5I7LBQRINLIXS5HNPT4A7HA2YMPNCGIL3V6GL2OH6ZWGLYMBIQVME"
+  ],
+  "threshold": 2,
+  "activationDelaySecs": 300,
+  "gracePeriodSecs": 604800,
+  "accountConfig": {
+    "maxSessionSecs": 86400,
+    "recoveryDelaySecs": 120,
+    "sessionSpendLimit": "1000000000",
+    "sessionPeriodLedgers": 17280,
+    "fastRecoveryApprovals": 2
+  },
+  "issuers": [
+    {
+      "provider": "dev",
+      "name": "Dev Test Issuer",
+      "iss": "https://dev-oidc.sesame.local",
+      "issuerHash": "16cb0217030aef1c4f5992710988ac545d9732bd497320b6485aa80a32bee570",
+      "isTest": true,
+      "auds": [
+        "sesame-wallet-dev"
+      ]
+    }
+  ],
+  "readSource": "GAXX5Q32TNINGFHVOHDJMGQRKY5YRGKFC7IVV53AVPBSSI5446OPA4QP"
+}
