@@ -101,8 +101,8 @@ if (session) await sesame.transfer(session.account, session.eph, session.ruleId,
 ```
 
 A session can only send XLM, up to the account's daily cap, until it expires or the
-user revokes it. The SDK is not on npm yet; the packages in `packages/` are ready to
-publish.
+user revokes it. Install with `npm install @sesame-wallet/sdk`
+([npm](https://www.npmjs.com/package/@sesame-wallet/sdk)).
 
 To host your own on [Railway](https://railway.com) (one service, built from the
 `Dockerfile`; see [docs/deployments.md](docs/deployments.md#hosted-demo-railway)):
