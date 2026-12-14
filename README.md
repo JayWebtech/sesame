@@ -13,7 +13,7 @@ waiting period, unless your passkey, another provider or a guardian cancels it.
 The same proof can open a short, spend-capped session on a new device. The chain
 never sees your email, and the provider never sees your wallet.
 
-_GIF / video: not recorded yet._
+<img width="1307" height="679" alt="image" src="https://github.com/user-attachments/assets/5a385a6b-06e1-492a-9039-f024e96e7701" />
 
 > **Testnet only. Not audited.** Built for Stellar Hacks: Full Orbit (DoraHacks, Dec 2026).
 
