@@ -78,9 +78,31 @@ and Sign in with Apple; the Dev Test Issuer is hidden there because real provide
 are set up. No watchers run on it, so Google's and Apple's key rotations reach the
 registry only while `pnpm demo` runs somewhere with the watcher keys.
 
-The OAuth clients must allow both return URLs: `<public URL>/callback` for the
-wallet and `<public URL>/dapp/` for the demo dApp (Google: authorized redirect URIs;
-Apple: the Services ID's website URLs).
+The OAuth clients need one return URL, `<public URL>/callback` (Google: authorized
+redirect URIs; Apple: the Services ID's website URLs). dApps connect through the
+wallet, so they need none of their own.
+
+## Add Sesame to your dApp
+
+A dApp sends the user to their Sesame wallet, which signs them in with Google or
+Apple, proves it and installs a spend-capped session key that only the dApp holds.
+No OAuth client, seed phrase or extension. Guide:
+[/developers](https://sesame-production-54071bc8.up.railway.app/developers).
+
+```ts
+import { completeConnect, connect, loadSesame } from "@sesame/sdk";
+
+const WALLET = "https://sesame-production-54071bc8.up.railway.app";
+button.onclick = () => connect({ walletUrl: WALLET, appName: "My dApp" });
+
+const sesame = await loadSesame(WALLET);       // reads WALLET/sesame.json
+const session = await completeConnect(sesame); // on the page the wallet returns to
+if (session) await sesame.transfer(session.account, session.eph, session.ruleId, to, 1_0000000n);
+```
+
+A session can only send XLM, up to the account's daily cap, until it expires or the
+user revokes it. The SDK is not on npm yet; the packages in `packages/` are ready to
+publish.
 
 To host your own on [Railway](https://railway.com) (one service, built from the
 `Dockerfile`; see [docs/deployments.md](docs/deployments.md#hosted-demo-railway)):
@@ -150,8 +172,8 @@ docker compose up
 
 **Try it on the hosted demo:** Create wallet (passkey) → Providers → Link Google or
 Apple → Log out → Continue with Google or Apple to open a capped session, or Recover
-my wallet to move it to a new passkey after the 2-minute wait. Then tip from the demo
-dApp with the same account.
+my wallet to move it to a new passkey after the 2-minute wait. Then open the demo
+dApp, press Tip with Sesame and approve in the wallet.
 
 **Try it locally:** open http://localhost:3000 → Create wallet (passkey) → Providers → Link
 Dev Test Issuer (offered when no real provider is set up, or with

@@ -1,11 +1,45 @@
 {
   "name": "@sesame/providers",
   "version": "0.1.0",
-  "private": true,
+  "description": "OIDC provider configs and auth-URL helpers used by the Sesame SDK.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JayWebtech/sesame.git",
+    "directory": "packages/providers"
+  },
+  "homepage": "https://sesame-production-54071bc8.up.railway.app/developers",
+  "keywords": [
+    "stellar",
+    "oidc",
+    "sesame"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "vitest run" },
-  "devDependencies": { "typescript": "~5.9.3", "vitest": "^3.2.7", "@types/node": "^24.19.5" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7",
+    "@types/node": "^24.19.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

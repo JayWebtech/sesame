@@ -16,7 +16,8 @@ export DEV_OIDC_ADMIN_TOKEN="${DEV_OIDC_ADMIN_TOKEN:-$(node -e 'console.log(requ
 # the apps call the services through the public URL, so build them for it
 api="$SESAME_PUBLIC_URL/api"
 export VITE_RELAYER_URL="$api/relayer" VITE_SALT_URL="$api/salt" VITE_PROVER_URL="$api/prover" \
-  VITE_DEV_OIDC_URL="$api/oidc" VITE_WATCHER_URL="$api/watcher" VITE_DAPP_URL="$SESAME_PUBLIC_URL/dapp/"
+  VITE_DEV_OIDC_URL="$api/oidc" VITE_WATCHER_URL="$api/watcher" VITE_DAPP_URL="$SESAME_PUBLIC_URL/dapp/" \
+  VITE_WALLET_URL="$SESAME_PUBLIC_URL"
 pnpm --filter @sesame/wallet build
 DAPP_BASE=/dapp/ pnpm --filter @sesame/demo-dapp build
 [ -f "${SESAME_SECRETS_FILE:-.env.testnet.local}" ] || pnpm demo:seed

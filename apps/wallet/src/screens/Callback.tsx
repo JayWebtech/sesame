@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { parseAuthResponse } from "@sesame/providers";
-import type { LoginProof } from "@sesame/sdk";
+import { buildConnectResponse, parseConnectRequest, type ConnectRequest, type LoginProof } from "@sesame/sdk";
 import { FingerprintIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress, useTask } from "../components/common.js";
-import { owner, proveLogin, sesame, storeSession, takePendingLogin, tracked } from "../lib/client.js";
+import { CONNECT_RESUME, owner, proveLogin, sesame, storeSession, takePendingLogin, tracked } from "../lib/client.js";
 import { fromHex } from "../lib/hex.js";
 import { getState, setState } from "../lib/store.js";
 import { navigate } from "../router.js";
@@ -17,6 +17,7 @@ export function Callback() {
   const started = useRef(false);
   const [needsPasskey, setNeedsPasskey] = useState<{ lp: LoginProof; provider: string } | null>(null);
   const [message, setMessage] = useState<string>();
+  const [connecting, setConnecting] = useState<{ req: ConnectRequest; url: string }>();
 
   useEffect(() => {
     if (started.current) return;
@@ -35,6 +36,17 @@ export function Callback() {
     }
     const p = pending;
     let lp: LoginProof;
+    let req: ConnectRequest | undefined;
+    let connectAccount: string | undefined;
+    if (p.intent === "connect") {
+      try {
+        req = parseConnectRequest(p.connect ?? "");
+        setConnecting({ req, url: p.connect! });
+      } catch (e) {
+        setMessage(`This connection request is no longer valid: ${(e as Error).message}`);
+        return;
+      }
+    }
     void task.run([
       { label: "Prove your sign-in without revealing it", run: async (status) => (lp = await proveLogin(idToken!, p.ephemeral, p.provider, status)) },
       ...(p.intent === "signin" ? [
@@ -47,6 +59,18 @@ export function Callback() {
           const r = await tracked("Signed in (session)", () => sesame.activateSession(getState().account!, lp));
           storeSession(lp, r.ruleId, p.provider);
           navigate("/");
+        } },
+      ] : []),
+      ...(p.intent === "connect" ? [
+        { label: "Find your wallet", run: async () => {
+          // the wallet's own sign-in state on this device is left as it was
+          connectAccount = await sesame.lookup(lp.issuerHash, lp.addressSeed);
+          if (!connectAccount) throw new Error("No Sesame wallet is linked to this sign-in. Create a wallet and link this provider first.");
+        } },
+        { label: `Open a limited session for ${new URL(req!.returnUrl).host}`, run: async () => {
+          const r = await sesame.activateSession(connectAccount!, lp);
+          sessionStorage.removeItem(CONNECT_RESUME);
+          location.assign(buildConnectResponse(req!, { account: connectAccount!, ruleId: r.ruleId }));
         } },
       ] : []),
       ...(p.intent === "link" ? [
@@ -102,6 +126,14 @@ export function Callback() {
         {message && <Alert variant="destructive" role="alert"><AlertDescription>{message}</AlertDescription></Alert>}
         <Progress steps={task.steps} error={task.error} />
       </CardContent>
+      {connecting && task.error && !task.busy && (
+        <CardFooter className="flex flex-col gap-2 sm:flex-row">
+          <Button className="w-full sm:flex-1" onClick={() => (sessionStorage.setItem(CONNECT_RESUME, connecting.url), navigate("/"))}>Create a wallet</Button>
+          <Button variant="outline" className="w-full sm:flex-1" onClick={() => (sessionStorage.removeItem(CONNECT_RESUME), location.assign(buildConnectResponse(connecting.req, { error: "failed" })))}>
+            Return to {new URL(connecting.req.returnUrl).host}
+          </Button>
+        </CardFooter>
+      )}
       {needsPasskey && !task.busy && (
         <CardFooter>
           <Button size="lg" className="w-full" onClick={() => link(needsPasskey.lp)}><FingerprintIcon data-icon="inline-start" />Link with your passkey</Button>

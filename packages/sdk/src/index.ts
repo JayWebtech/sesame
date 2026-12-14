@@ -10,3 +10,4 @@ export * from "./sesame.js";
 export { concat } from "./bytes.js";
 export * from "./security.js";
 export * from "./web.js";
+export * from "./connect.js";

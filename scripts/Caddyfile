@@ -35,6 +35,14 @@
 		file_server
 	}
 
+	# wallet manifest for dApps (Connect with Sesame): readable from any origin
+	handle /sesame.json {
+		header Access-Control-Allow-Origin *
+		header Cross-Origin-Resource-Policy cross-origin
+		root * apps/wallet/dist
+		file_server
+	}
+
 	# wallet: cross-origin isolated for multithreaded proving
 	handle {
 		header Cross-Origin-Opener-Policy same-origin

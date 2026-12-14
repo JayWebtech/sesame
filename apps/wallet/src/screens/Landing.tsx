@@ -158,7 +158,10 @@ export function LandingSections() {
 
       <footer className="flex flex-col gap-2 border-t pt-8 text-sm text-muted-foreground sm:flex-row sm:justify-between">
         <span>Sesame: social recovery for Stellar passkey wallets.</span>
-        <a href={REPO_URL} target="_blank" rel="noreferrer">Source code on GitHub</a>
+        <span className="flex gap-6">
+          <a href="/developers">Add Sesame to your dApp</a>
+          <a href={REPO_URL} target="_blank" rel="noreferrer">Source code on GitHub</a>
+        </span>
       </footer>
     </>
   );

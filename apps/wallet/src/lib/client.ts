@@ -1,9 +1,10 @@
 /** Wires the SDK to this app: client, prover, signers, OAuth redirects. */
+import { computeNonce } from "@sesame/crypto-utils";
 import { buildAuthUrl, type ProviderId } from "@sesame/providers";
 import { createBrowserProver } from "@sesame/prover-web";
 import {
   ContractCallError, Sesame, createPasskey, explainError, newEphemeral, passkeySigner,
-  type Ephemeral, type LoginProof, type RelayResult, type Signing,
+  type ConnectRequest, type Ephemeral, type LoginProof, type RelayResult, type Signing,
 } from "@sesame/sdk";
 import { deployments, network, proverMode, providerViews, urls } from "./config.js";
 import { fromHex, toHex } from "./hex.js";
@@ -67,7 +68,7 @@ export async function tracked<T extends RelayResult>(label: string, run: () => P
 
 // ------------------------------------------------------------------ social login (redirect flow)
 
-export type Intent = "signin" | "link" | "recover" | "approve" | "cancel";
+export type Intent = "signin" | "link" | "recover" | "approve" | "cancel" | "connect";
 
 interface PendingLogin {
   state: string;
@@ -75,21 +76,38 @@ interface PendingLogin {
   intent: Intent;
   eph: { seed: string; publicKey: string; maxValidUntil: string; randomness: string; nonce: string };
   account?: string;
+  /** For "connect": the dApp's /connect URL, validated again on return. */
+  connect?: string;
 }
 const PENDING = "sesame-pending-login";
 
-export async function startLogin(provider: ProviderId, intent: Intent, account?: string) {
-  const view = providerViews().find((p) => p.config.id === provider);
-  if (!view || view.state !== "ready" || !view.clientId) throw new Error(`${view?.config.displayName ?? provider} is not configured for this deployment.`);
-  const eph = await newEphemeral(intent === "signin" ? SESSION_SECS : LOGIN_SECS);
+function redirectToProvider(pending: Omit<PendingLogin, "state">) {
+  const view = providerViews().find((p) => p.config.id === pending.provider);
+  if (!view || view.state !== "ready" || !view.clientId) throw new Error(`${view?.config.displayName ?? pending.provider} is not configured for this deployment.`);
   const state = toHex(crypto.getRandomValues(new Uint8Array(16)));
-  const pending: PendingLogin = {
-    state, provider, intent, account,
-    eph: { seed: toHex(eph.seed), publicKey: toHex(eph.publicKey), maxValidUntil: eph.maxValidUntil.toString(), randomness: eph.randomness.toString(), nonce: eph.nonce },
-  };
-  sessionStorage.setItem(PENDING, JSON.stringify(pending));
-  location.assign(buildAuthUrl(view.config, { clientId: view.clientId, redirectUri: `${location.origin}/callback`, nonce: eph.nonce, state }));
+  sessionStorage.setItem(PENDING, JSON.stringify({ ...pending, state }));
+  location.assign(buildAuthUrl(view.config, { clientId: view.clientId, redirectUri: `${location.origin}/callback`, nonce: pending.eph.nonce, state }));
 }
+
+export async function startLogin(provider: ProviderId, intent: Intent, account?: string) {
+  const eph = await newEphemeral(intent === "signin" ? SESSION_SECS : LOGIN_SECS);
+  redirectToProvider({
+    provider, intent, account,
+    eph: { seed: toHex(eph.seed), publicKey: toHex(eph.publicKey), maxValidUntil: eph.maxValidUntil.toString(), randomness: eph.randomness.toString(), nonce: eph.nonce },
+  });
+}
+
+/** Signs in for a dApp: the nonce commits to the dApp's session key, whose seed this wallet never sees. */
+export async function startConnect(provider: ProviderId, req: ConnectRequest, requestUrl: string) {
+  const nonce = await computeNonce(req.publicKey, req.maxValidUntil, req.randomness);
+  redirectToProvider({
+    provider, intent: "connect", connect: requestUrl,
+    eph: { seed: "", publicKey: toHex(req.publicKey), maxValidUntil: req.maxValidUntil.toString(), randomness: req.randomness.toString(), nonce },
+  });
+}
+
+/** sessionStorage key of a connect request the user left to create a wallet first. */
+export const CONNECT_RESUME = "sesame-connect-resume";
 
 export function takePendingLogin(idTokenState: string | undefined): (PendingLogin & { ephemeral: Ephemeral }) | undefined {
   const raw = sessionStorage.getItem(PENDING);

@@ -14,11 +14,13 @@ import {
 import { cn } from "@/lib/utils";
 import { Link } from "./components/common.js";
 import { deployments, isDemoMode, REPO_URL, testProviderShown } from "./lib/config.js";
-import { prover } from "./lib/client.js";
+import { CONNECT_RESUME, prover } from "./lib/client.js";
 import { short } from "./lib/hex.js";
 import { logout, setState, useWallet } from "./lib/store.js";
 import { usePath, navigate } from "./router.js";
 import { Callback } from "./screens/Callback.js";
+import { Connect } from "./screens/Connect.js";
+import { Developers } from "./screens/Developers.js";
 import { DebugDrawer } from "./screens/Debug.js";
 import { Home } from "./screens/Home.js";
 import { LostDevice } from "./screens/LostDevice.js";
@@ -43,10 +45,13 @@ export function App() {
     void prover.warmup().catch(() => undefined); // fetch the circuit early
   }, []);
 
+  const resumeConnect = pendingConnect();
   const needsAccount = ["/", "/protect", "/providers", "/sessions"].includes(path);
   const welcome = !w.account && needsAccount;
   const screen =
     path === "/callback" ? <Callback /> :
+    path === "/connect" ? <Connect /> :
+    path === "/developers" ? <Developers /> :
     path === "/recovery" ? <Recovery /> :
     path === "/lost-device" ? <LostDevice /> :
     path === "/rotation" ? <Rotation /> :
@@ -64,6 +69,12 @@ export function App() {
           {testProviderShown() && " The test provider's signing key is public, so it is not secure."}
         </div>
       )}
+      {resumeConnect && !["/connect", "/callback"].includes(path) && (
+        <div className="border-b bg-accent px-4 py-2.5 text-center text-sm text-balance text-accent-foreground" role="note">
+          Finishing a connection to {resumeConnect.host}: create your wallet and link Google or Apple under Providers, then{" "}
+          <a href={resumeConnect.url}>continue to {resumeConnect.host}</a>.
+        </div>
+      )}
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 md:px-8">
           <Link to="/" className="flex items-center gap-2 text-xl font-medium text-foreground no-underline hover:no-underline">
@@ -72,7 +83,7 @@ export function App() {
           </Link>
           {welcome && (
             <nav className="hidden items-center gap-1 md:flex" aria-label="About Sesame">
-              {([["#why", "Why Sesame"], ["#how", "How it works"], ["#security", "Security"], ["#tech", "Under the hood"], [REPO_URL, "GitHub"]] as const).map(([href, label]) => (
+              {([["#why", "Why Sesame"], ["#how", "How it works"], ["#security", "Security"], ["#tech", "Under the hood"], ["/developers", "Developers"], [REPO_URL, "GitHub"]] as const).map(([href, label]) => (
                 <a key={href} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="rounded-md px-3 py-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground hover:no-underline">{label}</a>
               ))}
@@ -123,7 +134,7 @@ export function App() {
         </div>
       </header>
 
-      <main className={cn("mx-auto w-full grow px-4 py-8 md:px-8 md:py-12", welcome ? "max-w-6xl" : "max-w-2xl", w.account && "pb-28 md:pb-12")}>{screen}</main>
+      <main className={cn("mx-auto w-full grow px-4 py-8 md:px-8 md:py-12", welcome || path === "/developers" ? "max-w-6xl" : "max-w-2xl", w.account && "pb-28 md:pb-12")}>{screen}</main>
 
       {w.account && (
         <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="Main">
@@ -158,4 +169,15 @@ export function App() {
       {w.debug && <DebugDrawer />}
     </div>
   );
+}
+
+/** A connect request the user left to create a wallet first, if any. */
+function pendingConnect(): { url: string; host: string } | undefined {
+  const url = sessionStorage.getItem(CONNECT_RESUME);
+  if (!url) return undefined;
+  try {
+    return { url, host: new URL(new URL(url).searchParams.get("return") ?? "").host };
+  } catch {
+    return undefined;
+  }
 }

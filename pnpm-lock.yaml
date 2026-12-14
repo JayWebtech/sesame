@@ -23,9 +23,6 @@ importers:
 
   apps/demo-dapp:
     dependencies:
-      '@sesame/providers':
-        specifier: workspace:*
-        version: link:../../packages/providers
       '@sesame/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

@@ -1,16 +1,54 @@
 {
   "name": "@sesame/sdk",
   "version": "0.1.0",
-  "private": true,
+  "description": "Sesame SDK: connect a dApp to a Sesame wallet, sessions, recovery and passkeys for Stellar smart accounts.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JayWebtech/sesame.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://sesame-production-54071bc8.up.railway.app/developers",
+  "keywords": [
+    "stellar",
+    "soroban",
+    "passkey",
+    "webauthn",
+    "zklogin",
+    "wallet",
+    "social-login"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "vitest run" },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
   "dependencies": {
     "@sesame/crypto-utils": "workspace:*",
     "@sesame/providers": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0"
   },
-  "devDependencies": { "typescript": "~5.9.3", "vitest": "^3.2.7", "@types/node": "^24.19.5" }
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7",
+    "@types/node": "^24.19.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
