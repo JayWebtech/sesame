@@ -4,6 +4,7 @@
  * sessionStorage (this tab only) for the round trip.
  */
 import { buildAuthUrl, parseAuthResponse, type ProviderConfig } from "@sesame/providers";
+import { initCrypto } from "@sesame/crypto-utils";
 import { fromB64, toB64 } from "./bytes.js";
 import { newEphemeral, type Ephemeral, type Prove, type Sesame } from "./sesame.js";
 
@@ -24,6 +25,14 @@ export interface WebSession {
   eph: Ephemeral;
   /** Unix seconds after which the session key stops working. */
   validUntil: number;
+}
+
+/**
+ * Starts loading the hashing code (bb.js WASM, a few MB) that `signInWithProvider`
+ * needs for the nonce. Call it on page load so the sign-in click redirects at once.
+ */
+export function prepareSignIn(): Promise<void> {
+  return initCrypto().then(() => undefined);
 }
 
 /** Sends the browser to the provider. Call `completeSignIn` on the page it returns to. */

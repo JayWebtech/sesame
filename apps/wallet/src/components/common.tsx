@@ -31,10 +31,13 @@ export function PageHeader({ title, children }: { title: ReactNode; children?: R
 }
 
 /** Full-width provider action with the provider's logo, e.g. "Continue with Google". */
-export function ProviderButton({ id, label, onClick, disabled, size = "lg" }: { id: ProviderId; label: string; onClick: () => void; disabled?: boolean; size?: "lg" | "default" }) {
+export function ProviderButton({ id, label, onClick, disabled, size = "lg" }: { id: ProviderId; label: string; onClick: () => unknown; disabled?: boolean; size?: "lg" | "default" }) {
+  const [opening, setOpening] = useState(false);
+  // the click hashes a nonce, then the page leaves for the provider; show that it's working
+  const click = () => (setOpening(true), Promise.resolve(onClick()).finally(() => setTimeout(() => setOpening(false), 3000)));
   return (
-    <Button variant="outline" size={size} className="w-full justify-start" onClick={onClick} disabled={disabled}>
-      <ProviderLogo id={id} />
+    <Button variant="outline" size={size} className="w-full justify-start" onClick={click} disabled={disabled || opening} aria-busy={opening}>
+      {opening ? <Spinner className="size-5" /> : <ProviderLogo id={id} />}
       <span className="grow text-center">{label}</span>
       <span className="size-5" aria-hidden="true" />
     </Button>

@@ -21,7 +21,7 @@ export function LandingSections() {
               {[
                 ["Seed phrases get lost or stolen", "Twelve words on paper are the only way back in. Lose them and the funds are gone; let someone see them and the funds are theirs."],
                 ["Passkeys live in one company's cloud", "A passkey-only wallet is as safe as your iCloud or Google account. Lose that account or the device, and the wallet goes with it."],
-                ["\"Social login\" usually means custody", "Most sign-in-with-Google wallets work because a company holds or shares your key."],
+                ["\"Social login\" usually means custody", "Social-login wallets today, such as Blux, Privy and Para, create keys that the provider manages or co-holds. The Stellar Development Foundation's own developer advocate has asked what happens to users if a provider like that disappears."],
                 ["Recovery fails at the worst time", "When recovery depends on the same company as your passkey, one lost account takes out both."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">

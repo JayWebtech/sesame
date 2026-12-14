@@ -9,9 +9,16 @@ describe("providers", () => {
     expect(u.searchParams.get("scope")).toBe("openid");
     expect(u.searchParams.get("nonce")).toBe("ab".repeat(32));
   });
-  it("uses form_post for Apple", () => {
+  it("asks Apple for the ID token in the fragment, with no scope", () => {
+    // Apple allows fragment only when no scope is requested, and its default (query) can't carry id_token
     const u = new URL(buildAuthUrl(PROVIDERS.apple, { clientId: "x", redirectUri: "https://r", nonce: "n", state: "s" }));
-    expect(u.searchParams.get("response_mode")).toBe("form_post");
+    expect(u.searchParams.get("response_mode")).toBe("fragment");
+    expect(u.searchParams.get("response_type")).toBe("code id_token");
+    expect(u.searchParams.has("scope")).toBe(false);
+  });
+  it("sends no response_mode to Google", () => {
+    const u = new URL(buildAuthUrl(PROVIDERS.google, { clientId: "x", redirectUri: "https://r", nonce: "n", state: "s" }));
+    expect(u.searchParams.has("response_mode")).toBe(false);
   });
   it("maps issuers back to providers", () => {
     expect(providerForIssuer("accounts.google.com")?.id).toBe("google");

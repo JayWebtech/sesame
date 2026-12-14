@@ -1,6 +1,6 @@
 // The whole Sesame integration of a dApp: sign in with a provider, then pay from a session.
 import { DEV_CLIENT_ID, allProviders, type ProviderConfig } from "@sesame/providers";
-import { Sesame, TESTNET, completeSignIn, signInWithProvider, type Deployments } from "@sesame/sdk";
+import { Sesame, TESTNET, completeSignIn, prepareSignIn, signInWithProvider, type Deployments } from "@sesame/sdk";
 import deployments from "../../../deployments/testnet.json";
 
 const env = import.meta.env as Record<string, string | undefined>;
@@ -26,10 +26,20 @@ const GOOGLE_G = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA433
 const buttons = shown.map(({ p, clientId }) => {
   const b = document.createElement("button");
   b.innerHTML = `${p.id === "google" ? GOOGLE_G : ""}<span>Tip with ${label(p)}</span>`;
-  b.onclick = () => signInWithProvider({ provider: p, clientId, validForSecs: 600 });
+  b.onclick = async () => {
+    buttons.forEach((x) => (x.disabled = true));
+    status(`Opening ${p.displayName}…`);
+    try {
+      await signInWithProvider({ provider: p, clientId, validForSecs: 600 });
+    } catch (e) {
+      status(`Couldn't start the sign-in: ${(e as Error).message}`);
+      buttons.forEach((x) => (x.disabled = false));
+    }
+  };
   return b;
 });
 document.querySelector("#providers")!.append(...buttons);
+void prepareSignIn().catch(() => undefined); // load the nonce hashing code before the click
 if (!buttons.length) status("No sign-in provider is set up on this deployment.");
 
 function label(p: ProviderConfig) {

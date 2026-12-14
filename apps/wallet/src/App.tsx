@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { initCrypto } from "@sesame/crypto-utils";
 import { BugIcon, ClockIcon, CopyIcon, FlaskConicalIcon, KeyRoundIcon, LifeBuoyIcon, LogOutIcon, RefreshCwIcon, ShieldCheckIcon, SmartphoneIcon, WalletIcon, type LucideIcon } from "lucide-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -37,7 +38,10 @@ export function App() {
   const path = usePath();
   const w = useWallet();
   const [confirmLogout, setConfirmLogout] = useState(false);
-  useEffect(() => void prover.warmup().catch(() => undefined), []); // fetch the circuit early
+  useEffect(() => {
+    void initCrypto().catch(() => undefined); // nonce hashing for the provider redirect
+    void prover.warmup().catch(() => undefined); // fetch the circuit early
+  }, []);
 
   const needsAccount = ["/", "/protect", "/providers", "/sessions"].includes(path);
   const welcome = !w.account && needsAccount;

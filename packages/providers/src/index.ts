@@ -87,12 +87,13 @@ export const PROVIDERS: Record<Exclude<ProviderId, "dev">, ProviderConfig> = {
     jwksUrl: "https://appleid.apple.com/auth/keys",
     authorizationEndpoint: "https://appleid.apple.com/auth/authorize",
     responseType: "code id_token",
-    responseMode: "form_post",
+    // fragment is allowed for id_token when no scope is requested (Apple's authorize docs), so no server endpoint
+    responseMode: "fragment",
     scope: "",
     clientIdEnv: "SESAME_APPLE_SERVICES_ID",
     isTest: false,
     status: "needs-developer-account",
-    notes: "Needs a paid Apple Developer membership and a form_post endpoint; sub is stable per team.",
+    notes: "Needs a paid Apple Developer membership (Services ID); sub is stable per team.",
   },
   microsoft: {
     id: "microsoft",
@@ -150,7 +151,8 @@ export function buildAuthUrl(p: ProviderConfig, a: AuthUrlParams): string {
   if (p.scope) u.searchParams.set("scope", p.scope);
   u.searchParams.set("nonce", a.nonce);
   u.searchParams.set("state", a.state);
-  if (p.responseMode === "form_post") u.searchParams.set("response_mode", "form_post");
+  // Apple's default response_mode (query) can't carry an id_token, so ask for it explicitly
+  if (p.responseMode === "form_post" || p.id === "apple") u.searchParams.set("response_mode", p.responseMode);
   if (p.id === "google") u.searchParams.set("prompt", "select_account");
   return u.toString();
 }
