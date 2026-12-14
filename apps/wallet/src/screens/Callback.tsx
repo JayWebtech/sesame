@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { parseAuthResponse } from "@sesame/providers";
 import type { LoginProof } from "@sesame/sdk";
-import { Progress, useTask } from "../components/ui.js";
+import { FingerprintIcon } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress, useTask } from "../components/common.js";
 import { owner, proveLogin, sesame, storeSession, takePendingLogin, tracked } from "../lib/client.js";
 import { fromHex } from "../lib/hex.js";
 import { getState, setState } from "../lib/store.js";
@@ -89,16 +93,20 @@ export function Callback() {
     ]);
 
   return (
-    <div className="stack">
-      <h2>Finishing sign-in</h2>
-      <section className="panel stack">
-        {message && <p className="error" role="alert">{message}</p>}
+    <Card className="mx-auto w-full max-w-lg">
+      <CardHeader>
+        <CardTitle className="text-xl">Finishing sign-in</CardTitle>
+        <CardDescription>Your ID token stays on this device unless proving falls back to the Sesame prover server.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {message && <Alert variant="destructive" role="alert"><AlertDescription>{message}</AlertDescription></Alert>}
         <Progress steps={task.steps} error={task.error} />
-        {needsPasskey && !task.busy && (
-          <button className="btn block" onClick={() => link(needsPasskey.lp)}>Link with your passkey</button>
-        )}
-        <p className="small muted">Your ID token stays on this device unless proving falls back to the Sesame prover server.</p>
-      </section>
-    </div>
+      </CardContent>
+      {needsPasskey && !task.busy && (
+        <CardFooter>
+          <Button size="lg" className="w-full" onClick={() => link(needsPasskey.lp)}><FingerprintIcon data-icon="inline-start" />Link with your passkey</Button>
+        </CardFooter>
+      )}
+    </Card>
   );
 }

@@ -1,5 +1,5 @@
 import type { PendingRecovery, SecurityStatus } from "@sesame/sdk";
-import { useLoad } from "../components/ui.js";
+import { useLoad } from "../components/common.js";
 import { sesame } from "./client.js";
 import { providerByIssuerHash, type ProviderView } from "./config.js";
 import { toHex } from "./hex.js";

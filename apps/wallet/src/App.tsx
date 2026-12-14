@@ -1,8 +1,21 @@
-import { useEffect } from "react";
-import { Link } from "./components/ui.js";
-import { deployments, isDemoMode } from "./lib/config.js";
+import { useEffect, useState } from "react";
+import { BugIcon, ClockIcon, CopyIcon, FlaskConicalIcon, KeyRoundIcon, LifeBuoyIcon, LogOutIcon, RefreshCwIcon, ShieldCheckIcon, SmartphoneIcon, WalletIcon, type LucideIcon } from "lucide-react";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { Link } from "./components/common.js";
+import { deployments, isDemoMode, REPO_URL, testProviderShown } from "./lib/config.js";
 import { prover } from "./lib/client.js";
-import { setState, useWallet } from "./lib/store.js";
+import { short } from "./lib/hex.js";
+import { logout, setState, useWallet } from "./lib/store.js";
 import { usePath, navigate } from "./router.js";
 import { Callback } from "./screens/Callback.js";
 import { DebugDrawer } from "./screens/Debug.js";
@@ -15,56 +28,130 @@ import { Rotation } from "./screens/Rotation.js";
 import { Sessions } from "./screens/Sessions.js";
 import { Welcome } from "./screens/Welcome.js";
 
-const TABS: Array<[string, string]> = [["/", "Home"], ["/protect", "Protect"], ["/providers", "Providers"], ["/sessions", "Sessions"], ["/recovery", "Recovery"]];
+const TABS: Array<[string, string, LucideIcon]> = [
+  ["/", "Home", WalletIcon], ["/protect", "Protect", ShieldCheckIcon], ["/providers", "Providers", KeyRoundIcon],
+  ["/sessions", "Sessions", ClockIcon], ["/recovery", "Recovery", LifeBuoyIcon],
+];
 
 export function App() {
   const path = usePath();
   const w = useWallet();
+  const [confirmLogout, setConfirmLogout] = useState(false);
   useEffect(() => void prover.warmup().catch(() => undefined), []); // fetch the circuit early
 
   const needsAccount = ["/", "/protect", "/providers", "/sessions"].includes(path);
+  const welcome = !w.account && needsAccount;
   const screen =
     path === "/callback" ? <Callback /> :
     path === "/recovery" ? <Recovery /> :
     path === "/lost-device" ? <LostDevice /> :
     path === "/rotation" ? <Rotation /> :
-    !w.account && needsAccount ? <Welcome /> :
+    welcome ? <Welcome /> :
     path === "/protect" ? <Protect /> :
     path === "/providers" ? <Providers /> :
     path === "/sessions" ? <Sessions /> :
     <Home />;
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       {isDemoMode && (
-        <div className="hazard" role="note">
-          Demo on Stellar testnet. The Test provider is not secure, and recovery waits only {Math.round(deployments.accountConfig.recoveryDelaySecs / 60)} minutes.
+        <div className="bg-banner px-4 py-2.5 text-center text-sm text-balance text-accent-foreground" role="note">
+          Demo on Stellar testnet: recovery waits only {Math.round(deployments.accountConfig.recoveryDelaySecs / 60)} minutes.
+          {testProviderShown() && " The test provider's signing key is public, so it is not secure."}
         </div>
       )}
-      <header className="top">
-        <Link to="/" className="wordmark">
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="7" fill="none" stroke="#A9781E" strokeWidth="3" /><path d="M18 16h11v4M25 16v3" stroke="#A9781E" strokeWidth="3" fill="none" /></svg>
-          Sesame
-        </Link>
-        <span className="net">Testnet</span>
-        <details>
-          <summary className="linkish">Demo tools</summary>
-          <div className="panel stack" style={{ position: "absolute", right: 16, zIndex: 5, width: 240 }}>
-            <button className="linkish" onClick={() => navigate("/lost-device")}>Simulate lost device</button>
-            <button className="linkish" onClick={() => navigate("/rotation")}>Key rotation demo</button>
-            <button className="linkish" onClick={() => setState((s) => ({ debug: !s.debug }))}>{w.debug ? "Hide" : "Show"} debug panel</button>
+      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 md:px-8">
+          <Link to="/" className="flex items-center gap-2 text-xl font-medium text-foreground no-underline hover:no-underline">
+            <svg className="size-7 text-link" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="7" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M18 16h11v4M25 16v3" stroke="currentColor" strokeWidth="2.5" fill="none" /></svg>
+            Sesame
+          </Link>
+          {welcome && (
+            <nav className="hidden items-center gap-1 md:flex" aria-label="About Sesame">
+              {([["#how", "How it works"], ["#security", "Security"], ["#tech", "Under the hood"], [REPO_URL, "GitHub"]] as const).map(([href, label]) => (
+                <a key={href} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  className="rounded-md px-3 py-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground hover:no-underline">{label}</a>
+              ))}
+            </nav>
+          )}
+          {w.account && (
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+              {TABS.map(([to, label]) => (
+                <Link key={to} to={to} aria-current={path === to ? "page" : undefined} className={cn("rounded-md px-3 py-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground hover:no-underline", path === to && "text-foreground")}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          )}
+          <div className="ml-auto flex items-center gap-2">
+            <Badge variant="outline" className="hidden text-muted-foreground sm:inline-flex">Testnet</Badge>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" aria-label="Demo tools"><FlaskConicalIcon /></Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                <DropdownMenuLabel>Demo tools</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onSelect={() => navigate("/lost-device")}><SmartphoneIcon />Simulate a lost device</DropdownMenuItem>
+                  {testProviderShown() && <DropdownMenuItem onSelect={() => navigate("/rotation")}><RefreshCwIcon />Key rotation demo</DropdownMenuItem>}
+                  <DropdownMenuItem onSelect={() => setState((s) => ({ debug: !s.debug }))}><BugIcon />{w.debug ? "Hide" : "Show"} debug panel</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {w.account && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="font-mono" aria-label="Account menu">{short(w.account, 4)}</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-60">
+                  <DropdownMenuLabel className="font-normal text-muted-foreground">{w.passkey ? "Passkey on this device" : "Signed in with a session"}</DropdownMenuLabel>
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem onSelect={() => void navigator.clipboard.writeText(w.account!)}><CopyIcon />Copy wallet address</DropdownMenuItem>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem variant="destructive" onSelect={() => setConfirmLogout(true)}><LogOutIcon />Log out</DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
-        </details>
+        </div>
       </header>
-      <main>{screen}</main>
+
+      <main className={cn("mx-auto w-full grow px-4 py-8 md:px-8 md:py-12", welcome ? "max-w-6xl" : "max-w-2xl", w.account && "pb-28 md:pb-12")}>{screen}</main>
+
       {w.account && (
-        <nav className="tabs" aria-label="Main">
-          {TABS.map(([to, label]) => (
-            <a key={to} href={to} aria-current={path === to ? "page" : undefined} onClick={(e) => (e.preventDefault(), navigate(to))}>{label}</a>
+        <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="Main">
+          {TABS.map(([to, label, Icon]) => (
+            <a key={to} href={to} aria-current={path === to ? "page" : undefined} onClick={(e) => (e.preventDefault(), navigate(to))}
+              className={cn("flex min-h-14 flex-col items-center justify-center gap-1 text-[0.7rem] text-muted-foreground no-underline hover:no-underline", path === to && "text-foreground")}>
+              <Icon className={cn("size-5", path === to && "text-link")} aria-hidden="true" />
+              {label}
+            </a>
           ))}
         </nav>
       )}
+
+      <AlertDialog open={confirmLogout} onOpenChange={setConfirmLogout}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Log out of this wallet?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {w.passkey
+                ? "This device forgets your sessions and activity. Your passkey unlocks the wallet again, and your funds stay on Stellar."
+                : "This device forgets your session. Sign in with your provider again to get back in. Your funds stay on Stellar."}
+              {w.saltKit.length > 0 && " You haven't downloaded your recovery kit yet; its salts are removed too."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Stay signed in</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={() => (logout(), navigate("/"))}>Log out</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       {w.debug && <DebugDrawer />}
-    </>
+    </div>
   );
 }

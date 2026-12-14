@@ -1,33 +1,62 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ComponentProps, type ReactNode } from "react";
+import { CheckIcon, CircleIcon, CopyIcon, ExternalLinkIcon, XIcon } from "lucide-react";
+import type { ProviderId } from "@sesame/providers";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/lib/utils";
+import { ProviderLogo } from "./ProviderLogo.js";
 import { explorerContract, explorerTx } from "../lib/config.js";
 import { friendlyError } from "../lib/client.js";
 import { short } from "../lib/hex.js";
 import { navigate } from "../router.js";
 
-export function Link({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
-  return (
-    <a href={to} className={className} onClick={(e) => (e.preventDefault(), navigate(to))}>
-      {children}
-    </a>
-  );
+export function Link({ to, ...props }: { to: string } & ComponentProps<"a">) {
+  return <a href={to} {...props} onClick={(e) => (e.preventDefault(), navigate(to))} />;
 }
 
 export function TestTag() {
-  return <span className="test-tag" title="Test provider: its signing key is public">TEST PROVIDER</span>;
+  return <Badge variant="outline" className="border-warning/40 text-warning" title="Test provider: its signing key is public">Test provider</Badge>;
+}
+
+/** Title block at the top of a screen. */
+export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="flex flex-col gap-2">
+      <h1 className="text-3xl font-normal tracking-tight text-balance">{title}</h1>
+      {children && <p className="max-w-prose text-pretty text-muted-foreground">{children}</p>}
+    </header>
+  );
+}
+
+/** Full-width provider action with the provider's logo, e.g. "Continue with Google". */
+export function ProviderButton({ id, label, onClick, disabled, size = "lg" }: { id: ProviderId; label: string; onClick: () => void; disabled?: boolean; size?: "lg" | "default" }) {
+  return (
+    <Button variant="outline" size={size} className="w-full justify-start" onClick={onClick} disabled={disabled}>
+      <ProviderLogo id={id} />
+      <span className="grow text-center">{label}</span>
+      <span className="size-5" aria-hidden="true" />
+    </Button>
+  );
 }
 
 export function TxLink({ hash, label }: { hash: string; label?: string }) {
-  return <a href={explorerTx(hash)} target="_blank" rel="noreferrer" className="mono">{label ?? short(hash, 6)}</a>;
+  return <a href={explorerTx(hash)} target="_blank" rel="noreferrer" className="font-mono text-xs">{label ?? short(hash, 6)}</a>;
 }
 
 export function Address({ id }: { id: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <span className="row small">
-      <code title={id}>{short(id, 8)}</code>
-      <button className="linkish" onClick={() => navigator.clipboard.writeText(id).then(() => setCopied(true))}>{copied ? "Copied" : "Copy"}</button>
-      <a href={explorerContract(id)} target="_blank" rel="noreferrer">View on Stellar Expert</a>
-    </span>
+    <div className="flex flex-wrap items-center gap-1">
+      <code className="font-mono text-sm text-muted-foreground" title={id}>{short(id, 8)}</code>
+      <Button variant="ghost" size="icon-sm" aria-label={copied ? "Address copied" : "Copy address"} onClick={() => navigator.clipboard.writeText(id).then(() => setCopied(true))}>
+        {copied ? <CheckIcon /> : <CopyIcon />}
+      </Button>
+      <Button variant="ghost" size="icon-sm" asChild>
+        <a href={explorerContract(id)} target="_blank" rel="noreferrer" aria-label="View on Stellar Expert"><ExternalLinkIcon /></a>
+      </Button>
+    </div>
   );
 }
 
@@ -67,11 +96,21 @@ export function useTask() {
 export function Progress({ steps, error }: { steps: Step[]; error?: string }) {
   if (!steps.length) return null;
   return (
-    <div aria-live="polite">
-      <ol className="steps">
-        {steps.map((s, i) => <li key={i} className={s.state}>{s.label}</li>)}
+    <div aria-live="polite" className="flex flex-col gap-3">
+      <ol className="flex flex-col gap-2 text-sm">
+        {steps.map((s, i) => (
+          <li key={i} className={cn("flex items-center gap-2.5", s.state === "pending" && "text-muted-foreground", s.state === "failed" && "text-destructive")}>
+            <span className="flex size-5 shrink-0 items-center justify-center">
+              {s.state === "active" ? <Spinner className="text-link" /> :
+                s.state === "done" ? <CheckIcon className="size-4 text-success" /> :
+                s.state === "failed" ? <XIcon className="size-4" /> :
+                <CircleIcon className="size-2.5" />}
+            </span>
+            <span>{s.label}</span>
+          </li>
+        ))}
       </ol>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <Alert variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>}
     </div>
   );
 }

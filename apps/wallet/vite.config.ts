@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 // SharedArrayBuffer (multithreaded proving) needs cross-origin isolation.
 // OAuth uses full-page redirects, which COOP does not affect.
@@ -25,7 +26,8 @@ function circuitAsset(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), circuitAsset()],
+  plugins: [react(), tailwindcss(), circuitAsset()],
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   envDir: "../..",
   // client ids only; no secret env var may start with SESAME_ (see .env.example)
   envPrefix: ["VITE_", "SESAME_"],

@@ -24,6 +24,8 @@ export interface WalletState {
   /** Salts seen while linking, kept only until the user downloads the recovery kit. */
   saltKit: Array<{ provider: ProviderId; iss: string; aud: string; salt: string }>;
   debug: boolean;
+  /** Wallet this browser logged out of, kept so its passkey can unlock it again. */
+  remembered?: { account: string; passkey: StoredPasskey };
 }
 
 const KEY = "sesame-wallet-v1";
@@ -35,7 +37,11 @@ export function getState() {
   return state;
 }
 export function setState(patch: Partial<WalletState> | ((s: WalletState) => Partial<WalletState>)) {
-  state = { ...state, ...(typeof patch === "function" ? patch(state) : patch) };
+  replaceState({ ...state, ...(typeof patch === "function" ? patch(state) : patch) });
+}
+/** Swaps in a whole new state: setState merges, so it can't drop keys such as `account`. */
+function replaceState(next: WalletState) {
+  state = next;
   localStorage.setItem(KEY, JSON.stringify(state));
   listeners.forEach((l) => l());
 }
@@ -45,8 +51,22 @@ export function useWallet(): WalletState {
 export function addActivity(a: Omit<Activity, "at">) {
   setState((s) => ({ activity: [{ ...a, at: Date.now() }, ...s.activity].slice(0, 100) }));
 }
+/**
+ * Log out: forget sessions, activity and unsaved salts. A passkey wallet is
+ * remembered (address and public key only) so the passkey can unlock it again;
+ * forgetting the passkey link would leave recovery as the only way back.
+ */
+export function logout() {
+  replaceState({ ...initial, debug: state.debug, remembered: state.account && state.passkey ? { account: state.account, passkey: state.passkey } : state.remembered });
+  sessionStorage.clear();
+}
+/** Drops the remembered wallet; getting back in then needs a provider or recovery. */
+export function forgetRemembered() {
+  setState({ remembered: undefined });
+}
+
 /** "Simulate lost device": forget everything this browser knows except debug logs. */
 export function forgetDevice() {
-  setState((s) => ({ ...initial, proofs: s.proofs, activity: s.activity, debug: s.debug }));
+  replaceState({ ...initial, proofs: state.proofs, activity: state.activity, debug: state.debug });
   sessionStorage.clear();
 }

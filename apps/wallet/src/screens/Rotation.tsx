@@ -1,6 +1,11 @@
 import { DEV_ISSUER } from "@sesame/providers";
 import { bytes, str } from "@sesame/sdk";
-import { duration, Progress, TestTag, TxLink, useLoad, useNow, useTask } from "../components/ui.js";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
+import { duration, PageHeader, Progress, TestTag, TxLink, useLoad, useNow, useTask } from "../components/common.js";
 import { sesame } from "../lib/client.js";
 import { deployments, devOidcAdminToken, urls } from "../lib/config.js";
 import { fromHex } from "../lib/hex.js";
@@ -33,51 +38,74 @@ export function Rotation() {
   const newestActive = registry.data?.find((k) => k.kid === newest)?.status === "Active" && registry.data.find((k) => k.kid === newest)!.activatesAt * 1000 <= now;
 
   return (
-    <div className="stack">
-      <h2>Key rotation demo <TestTag /></h2>
-      <p className="muted">Providers change their signing keys every few weeks. Independent watchers copy each new key to Stellar; it becomes usable only after {deployments.threshold} of {deployments.watchers.length} agree and a {Math.round(deployments.activationDelaySecs / 60)}-minute delay passes, so the team can cancel a bad key.</p>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={<span className="flex flex-wrap items-center gap-3">Key rotation demo <TestTag /></span>}>
+        Providers change their signing keys every few weeks. Independent watchers copy each new key to Stellar; it becomes
+        usable only after {deployments.threshold} of {deployments.watchers.length} agree and a {Math.round(deployments.activationDelaySecs / 60)}-minute
+        delay passes, so the team can cancel a bad key.
+      </PageHeader>
 
-      <section className="panel stack">
-        <h3>1. The provider publishes a new key</h3>
-        <p className="small muted">Signing with: <code>{oidc.data?.signingKid ?? "…"}</code>. Published: {oidc.data?.keys.map((k) => k.kid).join(", ") ?? (oidc.error ? "Dev OIDC isn't reachable" : "…")}</p>
-        <div className="row">
-          <button className="btn" disabled={task.busy} onClick={() => task.run([{ label: "Publish a new signing key", run: () => admin("/admin/rotate", {}) }]).then(refresh)}>Publish a new key</button>
-          <button className="btn secondary" disabled={task.busy || !newestActive || newest === oidc.data?.signingKid} onClick={() => task.run([{ label: "Sign tokens with the new key", run: () => admin("/admin/sign-with", { kid: newest }) }]).then(refresh)}>Sign with the new key</button>
-          <button className="btn secondary" disabled={task.busy || (oidc.data?.keys.length ?? 0) < 2 || oidc.data?.keys[0]?.kid === oidc.data?.signingKid} onClick={() => task.run([{ label: "Remove the oldest key from the JWKS", run: () => admin("/admin/drop-oldest", {}) }]).then(refresh)}>Retire the old key</button>
-        </div>
-        <Progress steps={task.steps} error={task.error} />
-      </section>
+      <Card>
+        <CardHeader>
+          <CardTitle>1. The provider publishes a new key</CardTitle>
+          <CardDescription>
+            Signing with <code className="font-mono">{oidc.data?.signingKid ?? "…"}</code>. Published: {oidc.data?.keys.map((k) => k.kid).join(", ") ?? (oidc.error ? "Dev OIDC isn't reachable" : "…")}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={task.busy} onClick={() => task.run([{ label: "Publish a new signing key", run: () => admin("/admin/rotate", {}) }]).then(refresh)}>Publish a new key</Button>
+            <Button variant="outline" disabled={task.busy || !newestActive || newest === oidc.data?.signingKid} onClick={() => task.run([{ label: "Sign tokens with the new key", run: () => admin("/admin/sign-with", { kid: newest }) }]).then(refresh)}>Sign with the new key</Button>
+            <Button variant="outline" disabled={task.busy || (oidc.data?.keys.length ?? 0) < 2 || oidc.data?.keys[0]?.kid === oidc.data?.signingKid} onClick={() => task.run([{ label: "Remove the oldest key from the JWKS", run: () => admin("/admin/drop-oldest", {}) }]).then(refresh)}>Retire the old key</Button>
+          </div>
+          <Progress steps={task.steps} error={task.error} />
+        </CardContent>
+      </Card>
 
-      <section className="panel stack">
-        <h3>2. Watchers vote</h3>
-        {watcher.error && <p className="note">No local watcher is running. Watchers vote with keys registered on-chain, which only the deployment's operator holds; the registry below still updates when hosted watchers see your change.</p>}
-        <ul className="list">
-          {watcher.data?.report.flatMap((w) => w.issuers.filter((i) => i.issuer.includes("Dev")).flatMap((i) => i.actions.map((a, j) => (
-            <li key={`${w.watcher}${i.at}${j}`}>
-              <span className="grow small">Watcher <code>{w.watcher.slice(0, 6)}</code> {a.action === "submit_key" ? "voted for" : "reported missing"} <code>{a.kid}</code>{a.error && <span className="error"> failed: {a.error}</span>}</span>
-              {a.tx && <TxLink hash={a.tx} />}
-            </li>
-          ))))}
-        </ul>
-      </section>
+      <Card>
+        <CardHeader><CardTitle>2. Watchers vote</CardTitle></CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          {watcher.error && <Alert><AlertDescription>No local watcher is running. Watchers vote with keys registered on-chain, which only the deployment's operator holds; the registry below still updates when hosted watchers see your change.</AlertDescription></Alert>}
+          <ItemGroup className="-mx-3">
+            {watcher.data?.report.flatMap((w) => w.issuers.filter((i) => i.issuer.includes("Dev")).flatMap((i) => i.actions.map((a, j) => (
+              <Item key={`${w.watcher}${i.at}${j}`} size="sm">
+                <ItemContent>
+                  <ItemDescription>
+                    Watcher <code className="font-mono">{w.watcher.slice(0, 6)}</code> {a.action === "submit_key" ? "voted for" : "reported missing"} <code className="font-mono">{a.kid}</code>
+                    {a.error && <span className="text-destructive"> failed: {a.error}</span>}
+                  </ItemDescription>
+                </ItemContent>
+                {a.tx && <ItemActions><TxLink hash={a.tx} /></ItemActions>}
+              </Item>
+            ))))}
+          </ItemGroup>
+        </CardContent>
+      </Card>
 
-      <section className="panel stack">
-        <h3>3. The registry on Stellar</h3>
-        <ul className="list">
-          {registry.data?.map((k) => {
-            const pending = k.status === "Pending" || k.activatesAt * 1000 > now;
-            return (
-              <li key={k.kid}>
-                <span className="grow"><code>{k.kid}</code><br /><span className="small muted">Fingerprint {k.fingerprint}…{pending && k.votes ? `, ${k.votes} vote${k.votes > 1 ? "s" : ""}` : ""}</span></span>
-                <span className={`pill ${k.status === "Retired" ? "bad" : pending ? "" : "ok"}`}>
-                  {k.status === "Retired" ? "Retired" : pending ? (k.status === "Pending" && k.activatesAt * 1000 > now ? `Active in ${duration(k.activatesAt - now / 1000)}` : "Waiting for votes") : "Active"}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-        <button className="linkish" onClick={refresh}>Refresh</button>
-      </section>
+      <Card>
+        <CardHeader><CardTitle>3. The registry on Stellar</CardTitle></CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <ItemGroup className="gap-2">
+            {registry.data?.map((k) => {
+              const pending = k.status === "Pending" || k.activatesAt * 1000 > now;
+              return (
+                <Item key={k.kid} variant="outline" size="sm">
+                  <ItemContent>
+                    <ItemTitle className="font-mono">{k.kid}</ItemTitle>
+                    <ItemDescription>Fingerprint <span className="font-mono">{k.fingerprint}…</span>{pending && k.votes ? `, ${k.votes} vote${k.votes > 1 ? "s" : ""}` : ""}</ItemDescription>
+                  </ItemContent>
+                  <ItemActions>
+                    <Badge variant={k.status === "Retired" ? "destructive" : "secondary"} className={!pending && k.status !== "Retired" ? "text-success" : undefined}>
+                      {k.status === "Retired" ? "Retired" : pending ? (k.status === "Pending" && k.activatesAt * 1000 > now ? `Active in ${duration(k.activatesAt - now / 1000)}` : "Waiting for votes") : "Active"}
+                    </Badge>
+                  </ItemActions>
+                </Item>
+              );
+            })}
+          </ItemGroup>
+          <Button variant="ghost" className="self-start" onClick={refresh}>Refresh</Button>
+        </CardContent>
+      </Card>
     </div>
   );
 }

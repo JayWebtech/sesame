@@ -50,7 +50,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 | Provider | Status |
 |---|---|
-| Dev Test Issuer | **Working on testnet. TEST ONLY**: its signing key is public so anyone can try the flow without OAuth setup. Marked with a yellow tag everywhere. |
+| Dev Test Issuer | **Working on testnet. TEST ONLY**: its signing key is public so anyone can try the flow without OAuth setup. Marked with a yellow tag everywhere. Hidden in the wallet and dApp once a real provider is set up. |
 | Google | Supported in code; discovery and JWKS checked. Needs an OAuth client id; not yet tested with a real token. |
 | Facebook | Supported in code; discovery and JWKS checked. Needs an app id; not yet tested with a real token. |
 | Apple | Needs a paid developer account and a form_post endpoint. Not configured. |
@@ -65,9 +65,10 @@ Without a client id a provider shows "Not configured" in the wallet. See
 - Demo dApp: https://sesame-production-54071bc8.up.railway.app/dapp/
 
 It runs the same contracts on testnet with its own relayer and salt secret, so a
-wallet made there is not the one you get locally. It offers the Dev Test Issuer
-(test users, no real login). The key-rotation screen is read-only there: no
-watchers run on it and the dev issuer's admin endpoints are closed.
+wallet made there is not the one you get locally. It offers Sign in with Google;
+the Dev Test Issuer is hidden there because a real provider is set up. No
+watchers run on it, so Google's key rotations reach the registry only while
+`pnpm demo` runs somewhere with the watcher keys.
 
 To host your own on [Railway](https://railway.com) (one service, built from the
 `Dockerfile`; see [docs/deployments.md](docs/deployments.md#hosted-demo-railway)):
@@ -136,7 +137,8 @@ docker compose up
 ```
 
 **Try it:** open http://localhost:3000 → Create wallet (passkey) → Providers → Link
-Dev Test Issuer → Demo tools → Simulate lost device → Recover my account → wait 2
+Dev Test Issuer (offered when no real provider is set up, or with
+`VITE_SHOW_TEST_PROVIDER=1`) → Demo tools → Simulate lost device → Recover my account → wait 2
 minutes → Finish recovery. Then open http://localhost:3001 to tip from
 the same wallet with a sign-in session.
 
@@ -145,7 +147,8 @@ Every variable, with defaults, is in [`.env.example`](.env.example). The main on
 | Variable | Default | Purpose |
 |---|---|---|
 | `SESAME_GOOGLE_CLIENT_ID`, `SESAME_FACEBOOK_APP_ID`, … | empty | Enables a real provider |
-| `SESAME_ENABLE_DEV_ISSUER` | `1` | Shows the Dev Test Issuer |
+| `SESAME_ENABLE_DEV_ISSUER` | `1` | Services accept the Dev Test Issuer |
+| `VITE_SHOW_TEST_PROVIDER` | empty | `1` offers the Dev Test Issuer in the wallet and dApp even when a real provider is set up |
 | `VITE_PROVER_MODE` | `auto` | `browser`, `server` or `auto` (browser, then server) |
 | `VITE_RELAYER_URL`, `VITE_SALT_URL`, `VITE_PROVER_URL` | localhost | Service URLs |
 | `BB_PATH` | `~/.bb/bin/bb` | Native prover binary |

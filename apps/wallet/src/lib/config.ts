@@ -11,7 +11,9 @@ export const urls = {
   prover: env.VITE_PROVER_URL ?? "http://localhost:4200",
   devOidc: env.VITE_DEV_OIDC_URL ?? "http://localhost:4000",
   watcher: env.VITE_WATCHER_URL ?? "http://localhost:4300",
+  dapp: env.VITE_DAPP_URL ?? "http://localhost:3001",
 };
+export const REPO_URL = "https://github.com/JayWebtech/sesame";
 /** TEST ONLY: admin token of the local Dev OIDC provider (key rotation demo). */
 export const devOidcAdminToken = env.VITE_DEV_OIDC_ADMIN_TOKEN ?? "dev-admin-token";
 export const proverMode = (env.VITE_PROVER_MODE ?? "auto") as "auto" | "browser" | "server";
@@ -37,6 +39,19 @@ export function providerViews(): ProviderView[] {
     return { config, clientId, issuerHash: onchain?.issuerHash, state };
   });
 }
+
+/**
+ * Providers to offer for sign-in and linking. The Dev Test Issuer is hidden once a
+ * real provider is ready, unless VITE_SHOW_TEST_PROVIDER=1; with no real provider
+ * (a fresh local demo) it stays, so the demo works without OAuth setup.
+ */
+export function offeredProviders(): ProviderView[] {
+  const all = providerViews();
+  const hideTest = env.VITE_SHOW_TEST_PROVIDER !== "1" && all.some((p) => !p.config.isTest && p.state === "ready");
+  return all.filter((p) => !(hideTest && p.config.isTest));
+}
+export const readyProviders = () => offeredProviders().filter((p) => p.state === "ready");
+export const testProviderShown = () => offeredProviders().some((p) => p.config.isTest);
 
 export const providerByIssuerHash = (hex: string) => providerViews().find((p) => p.issuerHash === hex);
 export const explorerTx = (hash: string) => `${network.explorer}/tx/${hash}`;

@@ -23,6 +23,19 @@ export async function newPasskey(label: string): Promise<StoredPasskey> {
   const p = await createPasskey(label);
   return { credentialId: toHex(p.credentialId), publicKey: toHex(p.publicKey) };
 }
+/** Asks for the remembered wallet's passkey, then reopens that wallet on this device. */
+export async function unlockWithPasskey(): Promise<void> {
+  const r = getState().remembered;
+  if (!r) throw new Error("No wallet is remembered on this device.");
+  await navigator.credentials.get({
+    publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{ type: "public-key", id: fromHex(r.passkey.credentialId) as Uint8Array<ArrayBuffer> }],
+      userVerification: "required",
+    },
+  });
+  setState({ account: r.account, passkey: r.passkey, remembered: undefined });
+}
 export const signerOf = (p: StoredPasskey) =>
   passkeySigner(deployments.contracts.webauthnVerifier, { credentialId: fromHex(p.credentialId), publicKey: fromHex(p.publicKey) });
 

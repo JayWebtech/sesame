@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { correlationWarnings } from "@sesame/sdk";
-import { Link, Progress, useTask } from "../components/ui.js";
+import { CircleCheckIcon, CircleDashedIcon, DownloadIcon, ShieldAlertIcon, ShieldCheckIcon, TriangleAlertIcon } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+import { Progress as Meter } from "@/components/ui/progress";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { Link, PageHeader, Progress, useTask } from "../components/common.js";
 import { Keyring } from "../components/Keyring.js";
 import { useAccount } from "../lib/account.js";
 import { owner, sesame, tracked } from "../lib/client.js";
@@ -14,7 +25,7 @@ const HOMES: Array<[PasskeyHome, string]> = [
 export function Protect() {
   const w = useWallet();
   const { data, reload } = useAccount();
-  if (!data) return <p className="muted">Loading your wallet…</p>;
+  if (!data) return <div className="flex flex-col gap-4"><Skeleton className="h-10 w-64" /><Skeleton className="h-64 w-full" /></div>;
   const linkedIds = data.linked.map((l) => l.provider?.config.id ?? "unknown");
   const tests = data.linked.filter((l) => l.provider?.config.isTest).map((l) => l.provider!.config.id);
   const warnings = correlationWarnings({ linkedProviders: linkedIds, testProviders: tests, guardians: data.status.guardians.length, passkeyHome: w.passkeyHome });
@@ -28,34 +39,59 @@ export function Protect() {
   const score = items.filter((i) => i.done).length;
 
   return (
-    <div className="stack">
-      <h2>Protect your wallet</h2>
-      <section className="panel stack">
-        <div className="row"><strong className="grow">{score} of {items.length} done</strong></div>
-        <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={score}><span style={{ width: `${(score / items.length) * 100}%` }} /></div>
-        <ul className="list">
-          {items.map((i) => (
-            <li key={i.label}>
-              <span className={`pill ${i.done ? "ok" : ""}`}>{i.done ? "Done" : "To do"}</span>
-              <span className="grow"><strong>{i.label}</strong><br /><span className="small muted">{i.detail}</span></span>
-              {!i.done && i.to && <Link to={i.to} className="btn secondary">Add</Link>}
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className="flex flex-col gap-6">
+      <PageHeader title="Protect your wallet" />
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-mono text-2xl font-normal">{score} of {items.length} done</CardTitle>
+          <Meter value={(score / items.length) * 100} aria-label="Protection checklist" className="mt-2" />
+        </CardHeader>
+        <CardContent>
+          <ItemGroup className="-mx-3">
+            {items.map((i) => (
+              <Item key={i.label} size="sm">
+                <ItemMedia>{i.done ? <CircleCheckIcon className="size-5 text-success" aria-label="Done" /> : <CircleDashedIcon className="size-5 text-muted-foreground" aria-label="To do" />}</ItemMedia>
+                <ItemContent>
+                  <ItemTitle className={cn(i.done && "text-muted-foreground")}>{i.label}</ItemTitle>
+                  <ItemDescription>{i.detail}</ItemDescription>
+                </ItemContent>
+                {!i.done && i.to && (
+                  <ItemActions><Button variant="outline" size="sm" asChild><Link to={i.to} className="no-underline hover:no-underline">Add</Link></Button></ItemActions>
+                )}
+              </Item>
+            ))}
+          </ItemGroup>
+        </CardContent>
+      </Card>
 
-      {warnings.map((x) => <p key={x.id} className={`note ${x.severity === "critical" ? "critical" : ""}`} role="status">{x.message}</p>)}
-      {warnings.length === 0 && <p className="note ok">Your keys come from independent places. Losing any one of them won't lock you out.</p>}
+      {warnings.map((x) => (
+        <Alert key={x.id} variant={x.severity === "critical" ? "destructive" : "default"} role="status">
+          {x.severity === "critical" ? <ShieldAlertIcon /> : <TriangleAlertIcon className="text-warning" />}
+          <AlertDescription className={cn(x.severity !== "critical" && "text-foreground")}>{x.message}</AlertDescription>
+        </Alert>
+      ))}
+      {warnings.length === 0 && (
+        <Alert role="status"><ShieldCheckIcon className="text-success" /><AlertDescription className="text-foreground">Your keys come from independent places. Losing any one of them won't lock you out.</AlertDescription></Alert>
+      )}
 
-      <section className="panel stack">
-        <Keyring data={data} devicePasskey={!!w.passkey} />
-        <label className="field">Where is your passkey saved?
-          <select value={w.passkeyHome} onChange={(e) => setState({ passkeyHome: e.target.value as PasskeyHome })}>
-            {HOMES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </label>
-        <p className="small muted">We use this only on this device, to warn you when your passkey and your recovery depend on the same company.</p>
-      </section>
+      <Card>
+        <CardHeader>
+          <CardTitle>Your keys</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <Keyring data={data} devicePasskey={!!w.passkey} />
+          <Field>
+            <FieldLabel htmlFor="passkey-home">Where is your passkey saved?</FieldLabel>
+            <Select value={w.passkeyHome} onValueChange={(v) => setState({ passkeyHome: v as PasskeyHome })}>
+              <SelectTrigger id="passkey-home" className="w-full sm:w-80"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectGroup>{HOMES.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectGroup>
+              </SelectContent>
+            </Select>
+            <FieldDescription>Used only on this device, to warn you when your passkey and your recovery depend on the same company.</FieldDescription>
+          </Field>
+        </CardContent>
+      </Card>
 
       <Guardians guardians={data.status.guardians} onChange={reload} canSign={!!w.passkey} />
       <RecoveryKit />
@@ -75,22 +111,38 @@ function Guardians({ guardians, onChange, canSign }: { guardians: string[]; onCh
   };
   const remove = (g: string) => task.run([{ label: "Confirm with your passkey", run: async () => tracked("Guardian removed", async () => sesame.removeGuardian(await owner(), g)) }]).then(onChange);
   return (
-    <section className="panel stack">
-      <h3>Guardians</h3>
-      <p className="muted small">A guardian is another Stellar account, such as a friend's wallet. Guardians can approve your recovery or cancel one they don't recognize. They can never move your funds.</p>
-      <ul className="list">
-        {guardians.map((g) => (
-          <li key={g}><code className="grow" style={{ overflowWrap: "anywhere" }}>{g}</code>{canSign && <button className="linkish" onClick={() => remove(g)}>Remove</button>}</li>
-        ))}
-      </ul>
-      {canSign ? (
-        <form className="stack" onSubmit={add}>
-          <label className="field">Guardian address<input value={addr} onChange={(e) => setAddr(e.target.value)} required spellCheck={false} placeholder="G… or C…" /></label>
-          <button className="btn secondary" disabled={task.busy}>Add guardian</button>
-        </form>
-      ) : <p className="small muted">Adding guardians needs the passkey, which isn't on this device.</p>}
-      <Progress steps={task.steps} error={task.error} />
-    </section>
+    <Card>
+      <CardHeader>
+        <CardTitle>Guardians</CardTitle>
+        <CardDescription>A guardian is another Stellar account, such as a friend's wallet. Guardians can approve your recovery or cancel one they don't recognize. They can never move your funds.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {guardians.length > 0 && (
+          <ItemGroup className="gap-2">
+            {guardians.map((g) => (
+              <Item key={g} variant="outline" size="sm">
+                <ItemContent><code className="font-mono text-sm break-all">{g}</code></ItemContent>
+                {canSign && <ItemActions><Button variant="ghost" size="sm" disabled={task.busy} onClick={() => remove(g)}>Remove</Button></ItemActions>}
+              </Item>
+            ))}
+          </ItemGroup>
+        )}
+        {canSign ? (
+          <form onSubmit={add}>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="guardian">Guardian address</FieldLabel>
+                <div className="flex gap-2">
+                  <Input id="guardian" value={addr} onChange={(e) => setAddr(e.target.value)} required spellCheck={false} placeholder="G… or C…" className="font-mono" />
+                  <Button type="submit" variant="outline" disabled={task.busy}>Add</Button>
+                </div>
+              </Field>
+            </FieldGroup>
+          </form>
+        ) : <p className="text-sm text-muted-foreground">Adding guardians needs the passkey, which isn't on this device.</p>}
+        <Progress steps={task.steps} error={task.error} />
+      </CardContent>
+    </Card>
   );
 }
 
@@ -105,14 +157,18 @@ function RecoveryKit() {
     setState({ saltBackedUp: true, saltKit: [] });
   };
   return (
-    <section className="panel stack">
-      <h3>Recovery kit</h3>
-      <p className="muted small">Your login proofs use a private number (a salt) from Sesame's salt service. Save it once, offline, so recovery still works if that service ever goes away.</p>
-      {w.saltKit.length > 0 ? (
-        <button className="btn secondary" onClick={download}>Download recovery kit</button>
-      ) : (
-        <p className="small">{w.saltBackedUp ? "Saved. Link a new provider to add its salt to a new kit." : "Link a provider first; its salt is added to the kit."}</p>
-      )}
-    </section>
+    <Card>
+      <CardHeader>
+        <CardTitle>Recovery kit</CardTitle>
+        <CardDescription>Your login proofs use a private number (a salt) from Sesame's salt service. Save it once, offline, so recovery still works if that service ever goes away.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {w.saltKit.length > 0 ? (
+          <Button variant="outline" onClick={download}><DownloadIcon data-icon="inline-start" />Download recovery kit</Button>
+        ) : (
+          <p className="text-sm text-muted-foreground">{w.saltBackedUp ? "Saved. Link a new provider to add its salt to a new kit." : "Link a provider first; its salt goes into the kit."}</p>
+        )}
+      </CardContent>
+    </Card>
   );
 }

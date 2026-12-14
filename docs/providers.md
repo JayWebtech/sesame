@@ -49,7 +49,9 @@ once in the wallet and check the Debug panel. Never commit captured tokens
 RS256 tokens) whose private key is **committed on purpose** in
 `services/dev-oidc/keys/dev-test-key.json`. Anyone can mint tokens for any user, so:
 
-- every screen marks it with a yellow **TEST PROVIDER** tag;
+- every screen marks it with a yellow **Test provider** tag;
+- the wallet and dApp offer it only when no real provider is set up, or with
+  `VITE_SHOW_TEST_PROVIDER=1`; a wallet already linked to it still lists the link;
 - it must never be registered on mainnet (`SESAME_ENABLE_DEV_ISSUER=0`);
 - on testnet it is how judges run the full flow without OAuth setup.
 
