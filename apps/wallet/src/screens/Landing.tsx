@@ -20,7 +20,7 @@ export function LandingSections() {
             <ul className="flex flex-col gap-5">
               {[
                 ["Seed phrases get lost or stolen", "Twelve words on paper are the only way back in. Lose them and the funds are gone; let someone see them and the funds are theirs."],
-                ["Passkeys live in one company's cloud", "A passkey-only wallet is as safe as your iCloud or Google account. Lose that account or the device, and the wallet goes with it."],
+                ["A passkey wallet rides on one account", "Passkeys sync through iCloud or Google, so a lost phone is fine. Getting locked out of that account isn't: a website can reset you by email, but nobody can reset a wallet's contract, so the funds stay out of reach for good."],
                 ["\"Social login\" usually means custody", "Social-login wallets today, such as Blux, Privy and Para, create keys that the provider manages or co-holds. The Stellar Development Foundation's own developer advocate has asked what happens to users if a provider like that disappears."],
                 ["Recovery fails at the worst time", "When recovery depends on the same company as your passkey, one lost account takes out both."],
               ].map(([t, d]) => (
@@ -36,7 +36,7 @@ export function LandingSections() {
             <ul className="flex flex-col gap-5">
               {[
                 ["Your passkey is the key", "Face ID or your fingerprint controls a smart contract wallet on Stellar. There is no seed phrase."],
-                ["Accounts you already have are the way back", "Link Google, and later others. Signing in with them can recover the wallet onto a new passkey."],
+                ["A second way in, from a different company", "Keep your passkey in iCloud and link Google, or add a friend as a guardian. If one account locks you out, the other moves the wallet to a new passkey."],
                 ["Nobody holds your keys, including us", "The link is a zero-knowledge proof checked on Stellar. The chain never sees your email, and Google never sees your wallet."],
                 ["A stolen login can't take the wallet", `Recovery waits ${delayMin} minutes on this demo, and you can cancel it. Sign-in sessions are capped at ${limit} XLM a day.`],
               ].map(([t, d]) => (
@@ -50,12 +50,12 @@ export function LandingSections() {
         </div>
       </Section>
 
-      <Section id="how" title="How it works" intro="Your phone's passkey controls the wallet. An account you already have is the way back in.">
+      <Section id="how" title="How it works" intro="Your passkey controls the wallet. A second account you already have is the way back in.">
         <ol className="grid divide-y rounded-lg border md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
-            [FingerprintIcon, "Create it with a passkey", "Face ID or your fingerprint makes a key that stays in your device's password manager. Your wallet is a smart contract on Stellar that only that passkey controls. No seed phrase to write down."],
-            [KeyRoundIcon, "Link an account you have", "Sign in with Google once. A zero-knowledge proof links it to your wallet: Stellar never sees your email, and Google never sees your wallet."],
-            [LifeBuoyIcon, "Lose your phone, keep your wallet", `Sign in with Google on a new device. Recovery starts, waits ${delayMin} minutes on this demo, then a new passkey takes over. You can cancel a recovery you didn't start.`],
+            [FingerprintIcon, "Create it with a passkey", "Face ID or your fingerprint makes a key in your password manager, like iCloud Keychain or Google Password Manager, which syncs it to your other devices. Your wallet is a smart contract on Stellar that only that passkey controls. No seed phrase to write down."],
+            [KeyRoundIcon, "Link a second account", "Sign in once with an account from a different company than your passkey, like Google if your passkey is in iCloud. A zero-knowledge proof links it to your wallet: Stellar never sees your email, and Google never sees your wallet."],
+            [LifeBuoyIcon, "Locked out? Keep your wallet", `If you lose the account that holds your passkey, sign in with your linked account on any device. Recovery starts, waits ${delayMin} minutes on this demo, then a new passkey takes over. You can cancel a recovery you didn't start.`],
           ].map(([Icon, title, text], i) => {
             const I = Icon as typeof FingerprintIcon;
             return (
@@ -96,7 +96,8 @@ export function LandingSections() {
       <Section id="security" title="If something goes wrong" intro="Nobody holds your keys, including us. Here is what happens when a piece fails.">
         <dl className="divide-y border-y">
           {[
-            ["You lose your phone", `Sign in with a provider you linked on a new device. After the waiting period, ${delayMin} minutes on this demo, a new passkey controls the wallet.`],
+            ["You lose your phone", "Your passkey syncs through iCloud or Google. Sign in to that account on the new phone and carry on."],
+            ["You're locked out of iCloud or Google", `Your passkey is stuck in that account. Sign in with a different provider you linked, or ask a guardian. After the waiting period, ${delayMin} minutes on this demo, a new passkey controls the wallet.`],
             ["Someone gets into your Google account", `The most they get is a session capped at ${limit} XLM a day, and a recovery you can cancel with your passkey, another provider or a guardian.`],
             ["Google changes its signing keys", "Three independent watchers copy the new keys to Stellar. Two of three must agree, then a delay passes, so a bad key can be cancelled before it counts."],
             ["The salt service goes away", "Download your recovery kit once. It holds the private number your proofs need, so recovery works without Sesame."],

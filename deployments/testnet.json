@@ -47,6 +47,16 @@
       "auds": [
         "973872870030-4tf4lbi7eitgn1db5sqvh7lc140mg0kq.apps.googleusercontent.com"
       ]
+    },
+    {
+      "provider": "apple",
+      "name": "Apple",
+      "iss": "https://appleid.apple.com",
+      "issuerHash": "1fde5a02636bc4783084c6b72393509a838d0ff5841381ae67c6466853186c6c",
+      "isTest": false,
+      "auds": [
+        "com.fortichain.sesame.web"
+      ]
     }
   ],
   "readSource": "GAXX5Q32TNINGFHVOHDJMGQRKY5YRGKFC7IVV53AVPBSSI5446OPA4QP"

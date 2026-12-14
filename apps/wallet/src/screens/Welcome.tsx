@@ -44,7 +44,7 @@ export function Welcome() {
         <div className="flex flex-col gap-5">
           <h1 className="text-5xl leading-[1.05] font-light tracking-tight text-balance md:text-6xl">A wallet you open with your face or fingerprint</h1>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">
-            Lose your phone, and the accounts you already use, like Google, let you back in after a short wait.
+            Your passkey syncs through iCloud or Google. If that account ever locks you out, a different account you already use lets you back in after a short wait.
             Nobody else holds your keys, including us.
           </p>
         </div>

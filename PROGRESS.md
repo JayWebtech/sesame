@@ -33,7 +33,7 @@ _Last updated 2026-12-12._ Git was not initialised, at the owner's request.
 
 ## Not done / risks
 
-- Real providers untested: no OAuth client ids (Google, Facebook, Apple, Microsoft, Twitch).
+- Real providers: Google and Apple tested by hand on the hosted demo (Dec 14); Facebook, Microsoft, Twitch have no client ids.
 - E2E links one provider (Dev issuer); the spec asks for two (Dev + Google).
 - Watchers run on one machine; registry admin is a single key.
 - Non-ZK UltraHonk: proofs may leak private-input information.

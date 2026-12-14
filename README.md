@@ -1,11 +1,13 @@
 # Sesame
 
-**Open your Stellar wallet with a passkey. Get back in with Google, Facebook or a
-friend if you lose it. Nobody holds your keys, not even us.**
+**Open your Stellar wallet with a passkey. Get back in with Google, Apple or a
+friend if you're locked out. Nobody holds your keys, not even us.**
 
 Sesame turns accounts people already have into a self-custodial recovery and
-sign-in method for Stellar passkey smart accounts. Your phone's passkey controls
-the wallet. If the phone is lost, you sign in with a provider you linked earlier;
+sign-in method for Stellar passkey smart accounts. Your passkey controls the
+wallet, and it syncs through iCloud or Google. If you're ever locked out of that
+account, you sign in with a provider you linked earlier, ideally from a different
+company;
 a zero-knowledge proof of that sign-in starts a recovery that finishes after a
 waiting period, unless your passkey, another provider or a guardian cancels it.
 The same proof can open a short, spend-capped session on a new device. The chain
@@ -17,11 +19,16 @@ _GIF / video: not recorded yet._
 
 ## The problem
 
-- Passkeys live in one company's cloud (iCloud, Google). Lose that account or the
-  device and a passkey-only wallet is gone.
-- "Social login" wallets usually mean a company holds or shares your key.
+- Seed phrases get lost or stolen: twelve words on paper are the only way back in.
+- A passkey wallet rides on one account. Passkeys sync through iCloud or Google, so
+  a lost phone is fine, but getting locked out of that account is not: a website can
+  reset you by email, while nobody can reset a wallet's contract.
+- "Social login" usually means custody. Social-login wallets today, such as Blux,
+  Privy and Para, create keys that the provider manages or co-holds. The Stellar
+  Development Foundation's own developer advocate has asked what happens to users
+  if a provider like that disappears.
 - Recovery that depends on the same company as your passkey fails at the same time
-  (correlated failure).
+  (correlated failure). The wallet warns when that is the case.
 
 ## How Sesame works
 
@@ -50,14 +57,15 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 | Provider | Status |
 |---|---|
-| Dev Test Issuer | **Working on testnet. TEST ONLY**: its signing key is public so anyone can try the flow without OAuth setup. Marked with a yellow tag everywhere. Hidden in the wallet and dApp once a real provider is set up. |
-| Google | Supported in code; discovery and JWKS checked. Needs an OAuth client id; not yet tested with a real token. |
-| Facebook | Supported in code; discovery and JWKS checked. Needs an app id; not yet tested with a real token. |
-| Apple | Needs a paid developer account and a form_post endpoint. Not configured. |
+| Google | **Working on the hosted demo.** Tested by hand with a real account (Dec 14). |
+| Apple | **Working on the hosted demo** with a Services ID. The ID token comes back in the URL fragment (`response_mode=fragment`, no scopes), so no server endpoint is needed. Tested by hand with a real account (Dec 14). |
+| Dev Test Issuer | **TEST ONLY**: its signing key is public so anyone can try the flow without OAuth setup. Marked with a "Test provider" tag. Hidden in the wallet and dApp once a real provider is set up. |
+| Facebook | Supported in code; discovery and JWKS checked. Needs an app id; not tested with a real token. |
 | Microsoft (personal), Twitch | Stretch. Discovery checked; not configured. |
 
-Without a client id a provider shows "Not configured" in the wallet. See
-[docs/providers.md](docs/providers.md).
+A provider is offered once it has a client id and its issuer is registered on-chain
+for that id (`scripts/add-issuer.ts`). Otherwise the wallet shows it greyed out as
+"Not set up on this demo". See [docs/providers.md](docs/providers.md).
 
 ## Live demo
 
@@ -65,10 +73,14 @@ Without a client id a provider shows "Not configured" in the wallet. See
 - Demo dApp: https://sesame-production-54071bc8.up.railway.app/dapp/
 
 It runs the same contracts on testnet with its own relayer and salt secret, so a
-wallet made there is not the one you get locally. It offers Sign in with Google;
-the Dev Test Issuer is hidden there because a real provider is set up. No
-watchers run on it, so Google's key rotations reach the registry only while
-`pnpm demo` runs somewhere with the watcher keys.
+wallet made there is not the one you get locally. It offers Sign in with Google
+and Sign in with Apple; the Dev Test Issuer is hidden there because real providers
+are set up. No watchers run on it, so Google's and Apple's key rotations reach the
+registry only while `pnpm demo` runs somewhere with the watcher keys.
+
+The OAuth clients must allow both return URLs: `<public URL>/callback` for the
+wallet and `<public URL>/dapp/` for the demo dApp (Google: authorized redirect URIs;
+Apple: the Services ID's website URLs).
 
 To host your own on [Railway](https://railway.com) (one service, built from the
 `Dockerfile`; see [docs/deployments.md](docs/deployments.md#hosted-demo-railway)):
@@ -136,7 +148,12 @@ Or with Docker (tested on Docker Desktop 29.9, Apple silicon; the server prover 
 docker compose up
 ```
 
-**Try it:** open http://localhost:3000 → Create wallet (passkey) → Providers → Link
+**Try it on the hosted demo:** Create wallet (passkey) → Providers → Link Google or
+Apple → Log out → Continue with Google or Apple to open a capped session, or Recover
+my wallet to move it to a new passkey after the 2-minute wait. Then tip from the demo
+dApp with the same account.
+
+**Try it locally:** open http://localhost:3000 → Create wallet (passkey) → Providers → Link
 Dev Test Issuer (offered when no real provider is set up, or with
 `VITE_SHOW_TEST_PROVIDER=1`) → Demo tools → Simulate lost device → Recover my account → wait 2
 minutes → Finish recovery. Then open http://localhost:3001 to tip from
@@ -202,8 +219,9 @@ Full table and method: [docs/benchmarks.md](docs/benchmarks.md).
   - the Dev Test Issuer's private key is public;
   - the E2E script uses a software WebAuthn authenticator;
   - the demo config uses a 2-minute recovery delay.
-- **Not tested with real providers:** no OAuth client ids yet. Google and Facebook
-  work in code and their metadata was checked, but no real token has been proven.
+- **Real providers:** Google and Apple were tested by hand on the hosted demo. No
+  automated test uses a real token, and Facebook, Microsoft and Twitch have no
+  client ids yet.
 - **Privacy:** the Soroban verifier accepts only the non-ZK UltraHonk flavour, so
   proofs may leak information about the token and salt.
 - **Centralised pieces on testnet:** the three watchers run on one machine, and the
@@ -214,8 +232,9 @@ Full table and method: [docs/benchmarks.md](docs/benchmarks.md).
   Chromium 156) the wallet detects it and proves on one thread, about 13 s instead
   of 4–10 s. If local proving fails or takes over 60 s, `auto` mode uses the
   prover server, and the ID token then leaves the device.
-- **Untested:** the wallet's passkey screens were not clicked through in a browser
-  (the E2E covers the same calls), and nothing was tested on a phone.
+- **Testing:** the wallet's screens were clicked through in a desktop browser and
+  checked at phone width; the E2E covers the same contract calls with a software
+  authenticator.
 - **Hosted demo:** one Railway container runs every service. Its testnet faucet can
   run dry, and its rate limits trust the `X-Forwarded-For` header, which a client
   can fake.
@@ -228,7 +247,7 @@ Details: [PROGRESS.md](PROGRESS.md).
 ## Roadmap
 
 zkTLS key updates (no watcher trust) · GitHub via zkTLS · salt from WebAuthn PRF
-(no salt service) · Apple, Microsoft, Twitch · ZK UltraHonk · watcher network on
+(no salt service) · Facebook, Microsoft, Twitch · ZK UltraHonk · watcher network on
 independent hosts · stellar-wallets-kit module · audit.
 
 ## Prior art and credits
