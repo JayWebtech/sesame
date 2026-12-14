@@ -12,10 +12,10 @@
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",
     "@fontsource/ibm-plex-mono": "5.3.2",
-    "@sesame/crypto-utils": "workspace:*",
+    "@sesame-wallet/crypto-utils": "workspace:*",
     "@sesame/prover-web": "workspace:*",
-    "@sesame/providers": "workspace:*",
-    "@sesame/sdk": "workspace:*",
+    "@sesame-wallet/providers": "workspace:*",
+    "@sesame-wallet/sdk": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

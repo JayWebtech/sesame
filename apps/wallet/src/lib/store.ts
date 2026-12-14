@@ -1,6 +1,6 @@
 /** Wallet state in localStorage. Ephemeral session keys live here too (demo trade-off, see README). */
 import { useSyncExternalStore } from "react";
-import type { ProviderId } from "@sesame/providers";
+import type { ProviderId } from "@sesame-wallet/providers";
 
 export interface StoredPasskey { credentialId: string; publicKey: string }
 export interface StoredSession {

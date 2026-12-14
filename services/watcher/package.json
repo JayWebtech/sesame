@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": { "start": "tsx src/main.ts", "once": "tsx src/main.ts --once", "test": "vitest run", "typecheck": "tsc --noEmit -p tsconfig.json" },
   "dependencies": {
-    "@sesame/crypto-utils": "workspace:*",
-    "@sesame/providers": "workspace:*",
-    "@sesame/sdk": "workspace:*",
+    "@sesame-wallet/crypto-utils": "workspace:*",
+    "@sesame-wallet/providers": "workspace:*",
+    "@sesame-wallet/sdk": "workspace:*",
     "@sesame/service-kit": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0",
     "tsx": "^4.23.15"

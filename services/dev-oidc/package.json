@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@sesame/providers": "workspace:*",
+    "@sesame-wallet/providers": "workspace:*",
     "jose": "^6.3.1",
     "tsx": "^4.23.15"
   },

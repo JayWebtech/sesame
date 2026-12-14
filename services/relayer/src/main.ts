@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { Keypair } from "@stellar/stellar-sdk";
-import { Chain, TESTNET, type Deployments } from "@sesame/sdk";
+import { Chain, TESTNET, type Deployments } from "@sesame-wallet/sdk";
 import { env, log } from "@sesame/service-kit";
 import { createRelayer } from "./server.js";
 

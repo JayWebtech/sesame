@@ -1,5 +1,5 @@
-import { DEV_ISSUER } from "@sesame/providers";
-import { bytes, str } from "@sesame/sdk";
+import { DEV_ISSUER } from "@sesame-wallet/providers";
+import { bytes, str } from "@sesame-wallet/sdk";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

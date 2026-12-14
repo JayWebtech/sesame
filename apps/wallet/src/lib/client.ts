@@ -1,11 +1,11 @@
 /** Wires the SDK to this app: client, prover, signers, OAuth redirects. */
-import { computeNonce } from "@sesame/crypto-utils";
-import { buildAuthUrl, type ProviderId } from "@sesame/providers";
+import { computeNonce } from "@sesame-wallet/crypto-utils";
+import { buildAuthUrl, type ProviderId } from "@sesame-wallet/providers";
 import { createBrowserProver } from "@sesame/prover-web";
 import {
   ContractCallError, Sesame, createPasskey, explainError, newEphemeral, passkeySigner,
   type ConnectRequest, type Ephemeral, type LoginProof, type RelayResult, type Signing,
-} from "@sesame/sdk";
+} from "@sesame-wallet/sdk";
 import { deployments, network, proverMode, providerViews, urls } from "./config.js";
 import { fromHex, toHex } from "./hex.js";
 import { addActivity, getState, setState, type StoredPasskey, type StoredSession } from "./store.js";

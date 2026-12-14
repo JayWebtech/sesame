@@ -2,7 +2,7 @@
 // and verifies the proof. Prints JSON lines consumed by docs/benchmarks.md.
 import os from "node:os";
 import { UltraHonkBackend } from "@aztec/bb.js";
-import { buildCircuitInputs } from "@sesame/crypto-utils";
+import { buildCircuitInputs } from "@sesame-wallet/crypto-utils";
 import { circuit, makeIssuer, makeToken, noir } from "../test/helpers.js";
 
 const threads = Number(process.env.BB_THREADS ?? os.cpus().length);

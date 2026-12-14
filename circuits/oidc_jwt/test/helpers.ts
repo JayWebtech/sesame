@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { generateKeyPairSync } from "node:crypto";
 import { SignJWT, exportJWK, generateKeyPair, type CryptoKey } from "jose";
 import { Noir, type CompiledCircuit } from "@noir-lang/noir_js";
-import { base64UrlDecode, computeNonce, randomField } from "@sesame/crypto-utils";
+import { base64UrlDecode, computeNonce, randomField } from "@sesame-wallet/crypto-utils";
 
 export const circuit = JSON.parse(
   readFileSync(new URL("../target/oidc_jwt.json", import.meta.url), "utf8"),

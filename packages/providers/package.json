@@ -1,5 +1,5 @@
 {
-  "name": "@sesame/providers",
+  "name": "@sesame-wallet/providers",
   "version": "0.1.0",
   "description": "OIDC provider configs and auth-URL helpers used by the Sesame SDK.",
   "license": "Apache-2.0",

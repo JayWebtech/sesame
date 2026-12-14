@@ -6,9 +6,9 @@
  */
 import { readFileSync } from "node:fs";
 import { Keypair } from "@stellar/stellar-sdk";
-import { fromHex } from "@sesame/crypto-utils";
-import { providerForIssuer } from "@sesame/providers";
-import { Chain, TESTNET, type Deployments } from "@sesame/sdk";
+import { fromHex } from "@sesame-wallet/crypto-utils";
+import { providerForIssuer } from "@sesame-wallet/providers";
+import { Chain, TESTNET, type Deployments } from "@sesame-wallet/sdk";
 import { log, serve } from "@sesame/service-kit";
 import { ChainRegistry } from "./registry.js";
 import { Watcher, webhookAlert, type WatchedIssuer } from "./watcher.js";

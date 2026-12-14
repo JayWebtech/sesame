@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SignJWT } from "jose";
-import { base64UrlDecode, buildCircuitInputs, computeNonce, toHex } from "@sesame/crypto-utils";
+import { base64UrlDecode, buildCircuitInputs, computeNonce, toHex } from "@sesame-wallet/crypto-utils";
 import { makeIssuer, noir, type Issuer } from "../test/helpers.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));

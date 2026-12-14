@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { Keypair } from "@stellar/stellar-sdk";
 import { nativeToScVal } from "@stellar/stellar-sdk";
-import { TESTNET, struct, u32, u64, type Deployments } from "@sesame/sdk";
+import { TESTNET, struct, u32, u64, type Deployments } from "@sesame-wallet/sdk";
 
 export const ROOT = new URL("..", import.meta.url).pathname;
 /** Local service secrets (mode 600, gitignored). Docker points this at a volume. */

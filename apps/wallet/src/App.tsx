@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { initCrypto } from "@sesame/crypto-utils";
+import { initCrypto } from "@sesame-wallet/crypto-utils";
 import { BugIcon, ClockIcon, CopyIcon, FlaskConicalIcon, KeyRoundIcon, LifeBuoyIcon, LogOutIcon, RefreshCwIcon, ShieldCheckIcon, SmartphoneIcon, WalletIcon, type LucideIcon } from "lucide-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,

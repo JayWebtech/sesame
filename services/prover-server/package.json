@@ -10,5 +10,5 @@
     "@sesame/service-kit": "workspace:*",
     "tsx": "^4.23.15"
   },
-  "devDependencies": { "@sesame/crypto-utils": "workspace:*", "@types/node": "^24.19.5", "jose": "^6.3.1", "typescript": "~5.9.3", "vitest": "^3.2.7" }
+  "devDependencies": { "@sesame-wallet/crypto-utils": "workspace:*", "@types/node": "^24.19.5", "jose": "^6.3.1", "typescript": "~5.9.3", "vitest": "^3.2.7" }
 }

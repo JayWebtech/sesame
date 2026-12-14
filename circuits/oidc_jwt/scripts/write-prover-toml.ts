@@ -1,6 +1,6 @@
 // Writes Prover.toml with a fresh dev-issuer token (for nargo execute / native bb benchmarks).
 import { writeFileSync } from "node:fs";
-import { buildCircuitInputs, toProverToml } from "@sesame/crypto-utils";
+import { buildCircuitInputs, toProverToml } from "@sesame-wallet/crypto-utils";
 import { makeIssuer, makeToken } from "../test/helpers.js";
 const issuer = await makeIssuer();
 const t = await makeToken(issuer);

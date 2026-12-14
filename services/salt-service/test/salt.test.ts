@@ -1,7 +1,7 @@
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { SignJWT, generateKeyPair } from "jose";
-import { DEV_ISSUER } from "@sesame/providers";
+import { DEV_ISSUER } from "@sesame-wallet/providers";
 import { createDevOidc, newDevKey } from "@sesame/dev-oidc/src/server.js";
 import { createSaltService } from "../src/server.js";
 import { deriveSalt } from "../src/salt.js";

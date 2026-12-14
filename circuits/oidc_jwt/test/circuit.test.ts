@@ -6,7 +6,7 @@ import {
   fieldToHex,
   jwkFingerprint,
   type NoirInputValue,
-} from "@sesame/crypto-utils";
+} from "@sesame-wallet/crypto-utils";
 import { makeIssuer, makeToken, noir, type Issuer, type TokenSetup } from "./helpers.js";
 
 type Inputs = Record<string, NoirInputValue>;

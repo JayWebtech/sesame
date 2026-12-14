@@ -6,8 +6,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { Keypair, Operation } from "@stellar/stellar-sdk";
-import { toHex } from "@sesame/crypto-utils";
-import { Chain, TESTNET, bytes } from "@sesame/sdk";
+import { toHex } from "@sesame-wallet/crypto-utils";
+import { Chain, TESTNET, bytes } from "@sesame-wallet/sdk";
 import { DEPLOYMENTS_FILE, ROOT, accountConfigScVal, loadDeployments } from "./lib.js";
 
 const d = loadDeployments();

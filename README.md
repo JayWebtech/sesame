@@ -90,7 +90,7 @@ No OAuth client, seed phrase or extension. Guide:
 [/developers](https://sesame-production-54071bc8.up.railway.app/developers).
 
 ```ts
-import { completeConnect, connect, loadSesame } from "@sesame/sdk";
+import { completeConnect, connect, loadSesame } from "@sesame-wallet/sdk";
 
 const WALLET = "https://sesame-production-54071bc8.up.railway.app";
 button.onclick = () => connect({ walletUrl: WALLET, appName: "My dApp" });

@@ -1,4 +1,4 @@
-# @sesame/sdk
+# @sesame-wallet/sdk
 
 Connect your dApp to a [Sesame](https://github.com/JayWebtech/sesame) wallet: users approve
 once with Google or Apple in their wallet, and your dApp gets a spend-capped session
@@ -7,11 +7,11 @@ key on their Stellar smart account. No OAuth setup, seed phrase or wallet extens
 > Testnet only. Not audited.
 
 ```bash
-npm install @sesame/sdk
+npm install @sesame-wallet/sdk
 ```
 
 ```ts
-import { completeConnect, connect, loadSesame } from "@sesame/sdk";
+import { completeConnect, connect, loadSesame } from "@sesame-wallet/sdk";
 
 const WALLET = "https://sesame-production-54071bc8.up.railway.app";
 

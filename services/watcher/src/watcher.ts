@@ -3,7 +3,7 @@
  * for keys it sees and reporting keys that disappeared. A failed fetch or an
  * empty JWKS never produces "missing" votes (provider outage protection).
  */
-import { toHex } from "@sesame/crypto-utils";
+import { toHex } from "@sesame-wallet/crypto-utils";
 import { log } from "@sesame/service-kit";
 import { fetchJwks, type JwksSnapshot } from "./jwks.js";
 import type { Registry } from "./registry.js";

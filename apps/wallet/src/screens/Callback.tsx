@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { parseAuthResponse } from "@sesame/providers";
-import { buildConnectResponse, parseConnectRequest, type ConnectRequest, type LoginProof } from "@sesame/sdk";
+import { parseAuthResponse } from "@sesame-wallet/providers";
+import { buildConnectResponse, parseConnectRequest, type ConnectRequest, type LoginProof } from "@sesame-wallet/sdk";
 import { FingerprintIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

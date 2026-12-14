@@ -67,14 +67,14 @@ fields named like tokens, salts, secrets, proofs or inputs.
 | `crypto-utils` | Poseidon2 (bb.js), JWT parsing, circuit input building, public-input layout. |
 | `providers` | Provider registry (issuers, endpoints, client-id env vars), auth URL builder. |
 | `prover-web` | Browser prover: bb.js (which proves in its own Web Worker), multithreaded when the page is cross-origin isolated and nested workers start, server fallback. |
-| `sdk` (`@sesame/sdk`) | Typed contract calls, OZ auth-entry signing (byte-identical to Rust, vector-tested), WebAuthn helpers, relayer/salt/prover clients, correlation warnings, `signInWithProvider` / `completeSignIn`. |
+| `sdk` (`@sesame-wallet/sdk`) | Typed contract calls, OZ auth-entry signing (byte-identical to Rust, vector-tested), WebAuthn helpers, relayer/salt/prover clients, correlation warnings, `signInWithProvider` / `completeSignIn`. |
 
 ### SDK names versus the spec's wishlist
 
 | Spec name | SDK |
 |---|---|
 | `createPasskeyAccount` | `createPasskey()` + `sesame.createAccount(publicKey)` |
-| `listProviders` | `enabledProviders(env)` (`@sesame/providers`) |
+| `listProviders` | `enabledProviders(env)` (`@sesame-wallet/providers`) |
 | `linkProvider` / `unlinkProvider` | `sesame.linkIdentity(owner, proof)` / `sesame.unlinkIdentity(owner, issuerHash)` |
 | `signInWithProvider` | `signInWithProvider()` + `completeSignIn(sesame)` |
 | `startRecovery` / `approveRecovery` | `sesame.startRecovery` / `approveRecoveryWithIdentity`, `approveRecoveryAsGuardian` |

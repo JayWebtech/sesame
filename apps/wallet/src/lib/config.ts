@@ -1,6 +1,6 @@
 import deploymentsJson from "../../../../deployments/testnet.json";
-import { allProviders, DEV_CLIENT_ID, type ProviderConfig } from "@sesame/providers";
-import { TESTNET, type Deployments } from "@sesame/sdk";
+import { allProviders, DEV_CLIENT_ID, type ProviderConfig } from "@sesame-wallet/providers";
+import { TESTNET, type Deployments } from "@sesame-wallet/sdk";
 
 export const deployments = deploymentsJson as Deployments;
 const env = import.meta.env as Record<string, string | undefined>;

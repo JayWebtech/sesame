@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { buildConnectResponse, parseConnectRequest, type ConnectRequest } from "@sesame/sdk";
+import { buildConnectResponse, parseConnectRequest, type ConnectRequest } from "@sesame-wallet/sdk";
 import { BanIcon, CheckIcon, ClockIcon, WalletIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

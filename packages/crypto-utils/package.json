@@ -1,5 +1,5 @@
 {
-  "name": "@sesame/crypto-utils",
+  "name": "@sesame-wallet/crypto-utils",
   "version": "0.1.0",
   "description": "Poseidon2 hashing, nonce and circuit-input helpers for Sesame's Noir circuit.",
   "license": "Apache-2.0",

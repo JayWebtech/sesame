@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AddressInfo } from "node:net";
 import { createLocalJWKSet, jwtVerify, decodeProtectedHeader, type JSONWebKeySet } from "jose";
-import { DEV_ISSUER } from "@sesame/providers";
+import { DEV_ISSUER } from "@sesame-wallet/providers";
 import { createDevOidc, newDevKey } from "../src/server.js";
 
 let base = "";

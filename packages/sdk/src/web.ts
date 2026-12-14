@@ -3,8 +3,8 @@
  * session on the user's existing Sesame wallet. The ephemeral key waits in
  * sessionStorage (this tab only) for the round trip.
  */
-import { buildAuthUrl, parseAuthResponse, type ProviderConfig } from "@sesame/providers";
-import { initCrypto } from "@sesame/crypto-utils";
+import { buildAuthUrl, parseAuthResponse, type ProviderConfig } from "@sesame-wallet/providers";
+import { initCrypto } from "@sesame-wallet/crypto-utils";
 import { fromB64, toB64 } from "./bytes.js";
 import { newEphemeral, type Ephemeral, type Prove, type Sesame } from "./sesame.js";
 

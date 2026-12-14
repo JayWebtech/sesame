@@ -4,7 +4,7 @@
  * The browser wallet uses platform passkeys instead (packages/sdk/src/webauthn.ts).
  */
 import { createHash, createSign, generateKeyPairSync } from "node:crypto";
-import { derToRawLowS, spkiToUncompressed, webauthnSigData, type ExternalSigner } from "@sesame/sdk";
+import { derToRawLowS, spkiToUncompressed, webauthnSigData, type ExternalSigner } from "@sesame-wallet/sdk";
 
 export function softPasskey(verifier: string, origin = "http://localhost:3000") {
   const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });

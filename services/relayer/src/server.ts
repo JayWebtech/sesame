@@ -1,5 +1,5 @@
 import { Address, nativeToScVal, type Keypair } from "@stellar/stellar-sdk";
-import { ContractCallError, addr, type Chain } from "@sesame/sdk";
+import { ContractCallError, addr, type Chain } from "@sesame-wallet/sdk";
 import { HttpError, log, Queue, RateLimiter, serve } from "@sesame/service-kit";
 import { check, decode, PolicyError, type PolicyContext } from "./policy.js";
 

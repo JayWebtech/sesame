@@ -1,6 +1,6 @@
 /** High-level Sesame client: login proofs, account lifecycle, sessions and recovery. */
 import { Keypair, nativeToScVal, type xdr } from "@stellar/stellar-sdk";
-import { buildCircuitInputs, computeNonce, initCrypto, randomField } from "@sesame/crypto-utils";
+import { buildCircuitInputs, computeNonce, initCrypto, randomField } from "@sesame-wallet/crypto-utils";
 import { credentialAddress, ed25519Signer, signAccountEntry, type ExternalSigner } from "./auth.js";
 import { Chain, invokeFn } from "./chain.js";
 import type { Deployments, Network } from "./config.js";

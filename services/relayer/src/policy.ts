@@ -3,7 +3,7 @@
  * own risk (fees, its own authority); contract auth still guards the accounts.
  */
 import { Address, scValToNative, xdr } from "@stellar/stellar-sdk";
-import { credentialAddress } from "@sesame/sdk";
+import { credentialAddress } from "@sesame-wallet/sdk";
 
 export interface PolicyContext {
   relayer: string;

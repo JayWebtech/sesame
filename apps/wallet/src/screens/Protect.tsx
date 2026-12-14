@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { correlationWarnings } from "@sesame/sdk";
+import { correlationWarnings } from "@sesame-wallet/sdk";
 import { CircleCheckIcon, CircleDashedIcon, DownloadIcon, ShieldAlertIcon, ShieldCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

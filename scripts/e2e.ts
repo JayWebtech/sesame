@@ -7,8 +7,8 @@
 import { randomUUID } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { Keypair, nativeToScVal } from "@stellar/stellar-sdk";
-import { DEV_CLIENT_ID } from "@sesame/providers";
-import { ContractCallError, Sesame, TESTNET, addr, newEphemeral, type RelayResult } from "@sesame/sdk";
+import { DEV_CLIENT_ID } from "@sesame-wallet/providers";
+import { ContractCallError, Sesame, TESTNET, addr, newEphemeral, type RelayResult } from "@sesame-wallet/sdk";
 import { ROOT, loadDeployments, readSecrets, sleep } from "./lib.js";
 import { startLocalServices } from "./local-services.js";
 import { softPasskey } from "./test-authenticator.js";

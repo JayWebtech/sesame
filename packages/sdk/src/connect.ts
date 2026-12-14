@@ -13,7 +13,7 @@
  * The ID token never reaches the dApp, and the session seed never leaves it.
  */
 import { Keypair } from "@stellar/stellar-sdk";
-import { FIELD_MODULUS, fromHex, randomField, toHex } from "@sesame/crypto-utils";
+import { FIELD_MODULUS, fromHex, randomField, toHex } from "@sesame-wallet/crypto-utils";
 import { TESTNET, type Deployments } from "./config.js";
 import { Sesame, type Ephemeral, type SecurityStatus } from "./sesame.js";
 import type { WebSession } from "./web.js";

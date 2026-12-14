@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { PUBLIC_INPUT_NAMES } from "@sesame/crypto-utils";
+import { PUBLIC_INPUT_NAMES } from "@sesame-wallet/crypto-utils";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { TxLink } from "../components/common.js";
 import { deployments, explorerContract, proverMode } from "../lib/config.js";

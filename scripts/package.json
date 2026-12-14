@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@sesame/crypto-utils": "workspace:*",
+    "@sesame-wallet/crypto-utils": "workspace:*",
     "@sesame/dev-oidc": "workspace:*",
     "@sesame/prover-server": "workspace:*",
-    "@sesame/providers": "workspace:*",
+    "@sesame-wallet/providers": "workspace:*",
     "@sesame/relayer": "workspace:*",
     "@sesame/salt-service": "workspace:*",
-    "@sesame/sdk": "workspace:*",
+    "@sesame-wallet/sdk": "workspace:*",
     "@sesame/watcher": "workspace:*",
     "@stellar/stellar-sdk": "^17.5.0",
     "dotenv": "^17.2.0"

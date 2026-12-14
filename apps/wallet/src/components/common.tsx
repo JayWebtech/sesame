@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { CheckIcon, CircleIcon, CopyIcon, ExternalLinkIcon, XIcon } from "lucide-react";
-import type { ProviderId } from "@sesame/providers";
+import type { ProviderId } from "@sesame-wallet/providers";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

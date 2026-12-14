@@ -3,7 +3,7 @@
  * secret (in .env.testnet.local, never committed) and funds the relayer with
  * testnet XLM from Friendbot.
  */
-import { TESTNET } from "@sesame/sdk";
+import { TESTNET } from "@sesame-wallet/sdk";
 import { ensureSecrets, friendbot, loadDeployments } from "./lib.js";
 
 const d = loadDeployments();

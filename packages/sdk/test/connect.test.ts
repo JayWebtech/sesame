@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIELD_MODULUS } from "@sesame/crypto-utils";
+import { FIELD_MODULUS } from "@sesame-wallet/crypto-utils";
 import {
   CONNECT_KEY, buildConnectResponse, buildConnectUrl, completeConnect, parseConnectRequest, parseConnectResponse,
   type ConnectRequest, type SecurityStatus,

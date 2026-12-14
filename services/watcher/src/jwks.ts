@@ -1,4 +1,4 @@
-import { bigIntToBytes, initCrypto, jwkFingerprint, modulusFromJwkN } from "@sesame/crypto-utils";
+import { bigIntToBytes, initCrypto, jwkFingerprint, modulusFromJwkN } from "@sesame-wallet/crypto-utils";
 
 export interface WatchedKey {
   kid: string;

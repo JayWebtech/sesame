@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { deployments, REPO_URL } from "../lib/config.js";
 
 /** npm package name; change here if it is published under another scope. */
-const PKG = "@sesame/sdk";
+const PKG = "@sesame-wallet/sdk";
 const limitXlm = Number(deployments.accountConfig.sessionSpendLimit) / 1e7;
 const maxHours = deployments.accountConfig.maxSessionSecs / 3600;
 

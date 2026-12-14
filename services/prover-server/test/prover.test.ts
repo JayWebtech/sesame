@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
-import { base64UrlDecode, buildCircuitInputs, computeNonce } from "@sesame/crypto-utils";
+import { base64UrlDecode, buildCircuitInputs, computeNonce } from "@sesame-wallet/crypto-utils";
 import { loadProver } from "../src/prover.js";
 import { createProverServer } from "../src/server.js";
 

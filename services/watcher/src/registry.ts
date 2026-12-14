@@ -1,5 +1,5 @@
 import type { Keypair } from "@stellar/stellar-sdk";
-import { addr, bytes, str, type Chain } from "@sesame/sdk";
+import { addr, bytes, str, type Chain } from "@sesame-wallet/sdk";
 
 export type KeyStatus = "Pending" | "Active" | "Retired";
 export interface KeyRecord {

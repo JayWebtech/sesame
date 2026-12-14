@@ -1,5 +1,5 @@
 import { FlaskConicalIcon } from "lucide-react";
-import type { ProviderId } from "@sesame/providers";
+import type { ProviderId } from "@sesame-wallet/providers";
 import { cn } from "@/lib/utils";
 
 // Brand marks: Google's from its sign-in button kit; Apple, Facebook and Twitch from Simple Icons (CC0).

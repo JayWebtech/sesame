@@ -1,4 +1,4 @@
-import { enabledProviders } from "@sesame/providers";
+import { enabledProviders } from "@sesame-wallet/providers";
 import { env, log } from "@sesame/service-kit";
 import { createSaltService } from "./server.js";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Address, Keypair, StrKey, nativeToScVal, xdr } from "@stellar/stellar-sdk";
-import { invokeFn } from "@sesame/sdk";
+import { invokeFn } from "@sesame-wallet/sdk";
 import { check, decode, PolicyError, type PolicyContext } from "../src/policy.js";
 
 const C = (n: number) => StrKey.encodeContract(new Uint8Array(32).fill(n));

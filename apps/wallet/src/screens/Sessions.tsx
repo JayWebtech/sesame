@@ -1,4 +1,4 @@
-import { addr, u32 } from "@sesame/sdk";
+import { addr, u32 } from "@sesame-wallet/sdk";
 import { ClockIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

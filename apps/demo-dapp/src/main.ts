@@ -1,6 +1,6 @@
 // The whole Sesame integration of a dApp: connect to the user's Sesame wallet, then
 // pay from the spend-capped session it opens. No OAuth client of our own.
-import { TESTNET, completeConnect, connect, loadSesame } from "@sesame/sdk";
+import { TESTNET, completeConnect, connect, loadSesame } from "@sesame-wallet/sdk";
 
 const env = import.meta.env as Record<string, string | undefined>;
 const WALLET = env.VITE_WALLET_URL ?? "http://localhost:3000";

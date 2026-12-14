@@ -8,7 +8,7 @@ Guide for coding agents and contributors working in this repository.
 circuits/oidc_jwt     Noir circuit (+ vendored noir-jwt in circuits/vendor/jwt), TS tests, fixtures
 contracts/            Soroban contracts: jwk_registry, zk_verifier, sesame_account, sesame_factory,
                       shared, and OpenZeppelin verifier/policy copies
-packages/             crypto-utils, providers, prover-web, sdk (@sesame/sdk)
+packages/             crypto-utils, providers, prover-web, sdk (@sesame-wallet/sdk)
 services/             kit, dev-oidc, salt-service, prover-server, relayer, watcher
 apps/                 wallet (Vite + React), demo-dapp
 scripts/              deploy, e2e, demo, benchmarks, provider checks

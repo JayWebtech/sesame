@@ -9,9 +9,9 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { Keypair, nativeToScVal } from "@stellar/stellar-sdk";
-import { audHash, bigIntToBytes, initCrypto, issuerHash, toHex } from "@sesame/crypto-utils";
-import { enabledProviders } from "@sesame/providers";
-import { Chain, TESTNET, bytes, str, vec } from "@sesame/sdk";
+import { audHash, bigIntToBytes, initCrypto, issuerHash, toHex } from "@sesame-wallet/crypto-utils";
+import { enabledProviders } from "@sesame-wallet/providers";
+import { Chain, TESTNET, bytes, str, vec } from "@sesame-wallet/sdk";
 import { fetchJwks } from "@sesame/watcher/src/jwks.js";
 import { ChainRegistry } from "@sesame/watcher/src/registry.js";
 import { Watcher } from "@sesame/watcher/src/watcher.js";

@@ -7,7 +7,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { randomUUID } from "node:crypto";
 import { SignJWT, exportJWK, generateKeyPair, importJWK, type JWK } from "jose";
-import { DEV_ISSUER } from "@sesame/providers";
+import { DEV_ISSUER } from "@sesame-wallet/providers";
 
 export interface DevKey {
   kid: string;

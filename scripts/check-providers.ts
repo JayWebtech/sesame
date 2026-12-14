@@ -4,7 +4,7 @@
  * support, RSA-2048 keys with e=AQAB, and id_token response types. Output feeds
  * docs/providers.md. Real-token checks (nonce echo, length, sub) need client ids.
  */
-import { allProviders } from "@sesame/providers";
+import { allProviders } from "@sesame-wallet/providers";
 
 const bits = (n: string) => Buffer.from(n, "base64url").length * 8;
 const rows = [];
