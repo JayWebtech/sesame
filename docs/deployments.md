@@ -53,6 +53,31 @@ Account [`CAUHK4GA7FCHXUQAYH3Y2VJ3FO45PJEVJLG4SIXW6CY2KZKAIM3T4FBN`](https://ste
 | Add guardian with the new passkey | [`b8d929cf…`](https://stellar.expert/explorer/testnet/tx/b8d929cfaa40a892b2cf7bc8a8e167a0dd427694acc99e1823efcee31a83f238) |
 | Passkey payment, 2 XLM | [`5f270e40…`](https://stellar.expert/explorer/testnet/tx/5f270e40b26d09c48a2d9393a35d28f2d9cf1ad4b014d5399b8c0f481a2d56d1) |
 
+## Hosted demo (Railway)
+
+Live at https://sesame-production-54071bc8.up.railway.app (wallet) and `/dapp/` (demo dApp), deployed 2026-12-14.
+
+One Railway service builds the repo's `Dockerfile`. When `SESAME_PUBLIC_URL` or
+Railway's `RAILWAY_PUBLIC_DOMAIN` is set, the container runs `scripts/serve.sh`:
+
+- builds the wallet and dApp for the public URL;
+- creates the relayer key and salt secret on first start, in the volume at `/data`,
+  and funds the relayer from Friendbot;
+- starts the services on localhost and Caddy (`scripts/Caddyfile`) on `PORT`:
+  wallet at `/` (cross-origin isolated), dApp at `/dapp/`, and
+  `/api/oidc`, `/api/salt`, `/api/prover`, `/api/relayer`.
+
+Setup commands are in the README ("Live demo"). For a custom domain:
+
+```bash
+railway domain sesame.example.com --port 8080   # then add the DNS record it prints
+railway variables --set SESAME_PUBLIC_URL=https://sesame.example.com
+```
+
+The apps are built for one URL. After a domain change, set `SESAME_PUBLIC_URL`;
+setting the variable redeploys the service. Keep the volume: a new salt secret
+gives every user a new, empty wallet address.
+
 ## Operator duties
 
 - **Account code TTL.** Accounts extend only their own instance entry (extending

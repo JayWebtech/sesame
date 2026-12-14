@@ -15,6 +15,8 @@ _Last updated 2026-12-12._ Git was not initialised, at the owner's request.
 - Demo dApp: "Tip a creator", verified on testnet.
 - `pnpm demo` verified on the build machine; `docker compose up` verified (wallet sign-in and dApp tip on testnet through the container).
 - Fresh-install bugs found by the Docker run and fixed: root `pnpm build` skipped `services/kit`; Vite discovered `noir_js` late and reloaded mid-sign-in.
+- Hosted demo on Railway (https://sesame-production-54071bc8.up.railway.app): `scripts/serve.sh` builds the apps for the public URL and Caddy serves them with the services under `/api/`. Browser sign-in verified there (2026-12-14).
+- CI green on GitHub (contracts, TypeScript, circuit).
 - Browser proving hang fixed: bb.js no longer runs inside our own worker, and nested-worker support is probed before going multithreaded.
 - Docs: README, AGENTS.md, architecture, providers, threat model, benchmarks, deployments, spikes.
 
@@ -37,7 +39,7 @@ _Last updated 2026-12-12._ Git was not initialised, at the owner's request.
 - Non-ZK UltraHonk: proofs may leak private-input information.
 - Passkey screens of the wallet were not clicked through in a browser (no platform
   authenticator in the test browser); the E2E covers the same calls.
-- CI workflow written but never run.
+- Hosted demo (Railway) is a single container: faucet can run dry; rate limits trust `X-Forwarded-For`.
 - Browsers that cannot start nested Web Workers (seen: Claude desktop pane, Chromium 156) prove single-threaded (13 s). Root cause and fix in docs/benchmarks.md. Not yet measured on Safari or phones.
 - Mobile proving not measured; UI not tested on a phone.
 - Session seeds stored in localStorage.

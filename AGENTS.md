@@ -38,6 +38,7 @@ cargo test --workspace
 pnpm demo:seed             # local relayer key + salt secret in .env.testnet.local, funded by Friendbot
 pnpm demo                  # wallet :3000, dApp :3001, services :4000-4400
 pnpm e2e                   # full flow on testnet (about 4 minutes, uses the recovery delay)
+bash scripts/serve.sh      # hosted mode behind one port (needs SESAME_PUBLIC_URL); the Docker image runs it on Railway
 pnpm circuit:build         # recompile circuit, regenerate fixtures + VK (then redeploy zk_verifier)
 pnpm deploy:testnet        # fresh deployment, rewrites deployments/testnet.json
 pnpm exec tsx scripts/check-providers.ts   # check providers' discovery docs and JWKS

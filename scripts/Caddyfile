@@ -1,0 +1,46 @@
+# Hosted demo routing (scripts/serve.sh). TLS ends at the platform's edge.
+{
+	admin off
+	auto_https off
+	servers {
+		# the platform's edge proxy sets X-Forwarded-For; services read it with TRUST_PROXY=1
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+:{$PORT} {
+	encode zstd gzip
+
+	handle_path /api/oidc/* {
+		reverse_proxy 127.0.0.1:4000
+	}
+	handle_path /api/salt/* {
+		reverse_proxy 127.0.0.1:4100
+	}
+	handle_path /api/prover/* {
+		reverse_proxy 127.0.0.1:4200
+	}
+	handle_path /api/relayer/* {
+		reverse_proxy 127.0.0.1:4400
+	}
+	# no watcher runs here: the rotation screen shows it as unreachable
+	handle /api/* {
+		respond 404
+	}
+
+	redir /dapp /dapp/
+	handle_path /dapp/* {
+		root * apps/demo-dapp/dist
+		try_files {path} /index.html
+		file_server
+	}
+
+	# wallet: cross-origin isolated for multithreaded proving
+	handle {
+		header Cross-Origin-Opener-Policy same-origin
+		header Cross-Origin-Embedder-Policy require-corp
+		root * apps/wallet/dist
+		try_files {path} /index.html
+		file_server
+	}
+}

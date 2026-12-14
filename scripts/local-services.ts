@@ -21,12 +21,13 @@ export interface LocalServices {
 export async function startLocalServices(
   d: Deployments, secrets: Record<string, string>, ports = { oidc: 4000, salt: 4100, prover: 4200, relayer: 4400 },
   appOrigins = ["http://localhost:3000", "http://localhost:3001"],
+  oidcPublicUrl = `http://localhost:${ports.oidc}`,
 ): Promise<LocalServices> {
   const servers: Server[] = [];
   const listen = (s: Server, port: number) => new Promise<string>((r) => { servers.push(s); s.listen(port, process.env.BIND_HOST ?? "127.0.0.1", () => r(`http://localhost:${port}`)); });
   const devKey = JSON.parse(readFileSync(`${ROOT}services/dev-oidc/keys/dev-test-key.json`, "utf8"));
   const dev = createDevOidc({
-    publicUrl: `http://localhost:${ports.oidc}`, keys: [devKey], clients: [DEV_CLIENT_ID],
+    publicUrl: oidcPublicUrl, keys: [devKey], clients: [DEV_CLIENT_ID],
     redirectPrefixes: appOrigins.map((o) => `${o}/`), adminToken: secrets.DEV_OIDC_ADMIN_TOKEN ?? "dev-admin-token", allowDirectIssue: true,
   });
   const oidc = await listen(dev.server, ports.oidc);

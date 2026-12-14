@@ -122,7 +122,7 @@ button{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border
 small{display:block;color:#57534e;font-size:13px}label{display:block;margin-top:20px;font-size:14px}input[type=text]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d6d3d1;border-radius:10px;font:inherit}</style></head>
 <body><div class="banner" role="alert">TEST PROVIDER — not secure. Its signing key is public. Never use for real funds.</div>
 <main><h1>Sign in to Dev Test Issuer</h1><p>Requested by <code>${esc(clientId)}</code>. Pick a test user:</p>
-<form method="post" action="/authorize">${hidden}${users}<label for="custom">Or any test subject id</label><input id="custom" type="text" name="custom_sub" maxlength="64" pattern="[A-Za-z0-9._-]+" autocomplete="off"><button name="sub" value="__custom">Continue with custom subject</button></form></main></body></html>`, "text/html; charset=utf-8");
+<form method="post" action="authorize">${hidden}${users}<label for="custom">Or any test subject id</label><input id="custom" type="text" name="custom_sub" maxlength="64" pattern="[A-Za-z0-9._-]+" autocomplete="off"><button name="sub" value="__custom">Continue with custom subject</button></form></main></body></html>`, "text/html; charset=utf-8");
       }
 
       if (url.pathname === "/authorize" && req.method === "POST") {

@@ -10,7 +10,11 @@ import { startLocalServices } from "./local-services.js";
 const d = loadDeployments();
 const secrets = { ...readSecrets(), ...process.env } as Record<string, string>;
 if (!secrets.RELAYER_SECRET || !secrets.SALT_MASTER_SECRET) throw new Error("run `pnpm demo:seed` first");
-const svc = await startLocalServices(d, secrets);
+// hosted mode (scripts/serve.sh): the apps and the dev issuer live under one public URL
+const pub = process.env.SESAME_PUBLIC_URL?.replace(/\/$/, "");
+const svc = pub
+  ? await startLocalServices(d, secrets, undefined, [pub], `${pub}/api/oidc`)
+  : await startLocalServices(d, secrets);
 console.log(JSON.stringify({ msg: "services up", ...svc.urls }));
 
 let watcher: ReturnType<typeof spawn> | undefined;

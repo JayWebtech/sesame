@@ -61,7 +61,26 @@ Without a client id a provider shows "Not configured" in the wallet. See
 
 ## Live demo
 
-No hosted demo yet. Run it locally (below); it talks to the contracts already deployed on testnet.
+- Wallet: https://sesame-production-54071bc8.up.railway.app
+- Demo dApp: https://sesame-production-54071bc8.up.railway.app/dapp/
+
+It runs the same contracts on testnet with its own relayer and salt secret, so a
+wallet made there is not the one you get locally. It offers the Dev Test Issuer
+(test users, no real login). The key-rotation screen is read-only there: no
+watchers run on it and the dev issuer's admin endpoints are closed.
+
+To host your own on [Railway](https://railway.com) (one service, built from the
+`Dockerfile`; see [docs/deployments.md](docs/deployments.md#hosted-demo-railway)):
+
+```bash
+railway init -n sesame
+railway add --service sesame
+railway service link sesame
+railway variables --set PORT=8080
+railway volume add -m /data     # keeps the relayer key and salt secret across deploys
+railway domain --port 8080
+railway up
+```
 
 ## Deployed contracts (Stellar testnet)
 
@@ -130,6 +149,7 @@ Every variable, with defaults, is in [`.env.example`](.env.example). The main on
 | `VITE_PROVER_MODE` | `auto` | `browser`, `server` or `auto` (browser, then server) |
 | `VITE_RELAYER_URL`, `VITE_SALT_URL`, `VITE_PROVER_URL` | localhost | Service URLs |
 | `BB_PATH` | `~/.bb/bin/bb` | Native prover binary |
+| `SESAME_PUBLIC_URL` | empty | Hosted mode: the URL people open (set automatically on Railway) |
 
 Other commands: `pnpm test`, `cargo test --workspace`, `pnpm e2e` (full flow on
 testnet), `pnpm deploy:testnet`. See [AGENTS.md](AGENTS.md).
@@ -192,7 +212,10 @@ Full table and method: [docs/benchmarks.md](docs/benchmarks.md).
   of 4–10 s. If local proving fails or takes over 60 s, `auto` mode uses the
   prover server, and the ID token then leaves the device.
 - **Untested:** the wallet's passkey screens were not clicked through in a browser
-  (the E2E covers the same calls), CI was never run, and nothing was tested on a phone.
+  (the E2E covers the same calls), and nothing was tested on a phone.
+- **Hosted demo:** one Railway container runs every service. Its testnet faucet can
+  run dry, and its rate limits trust the `X-Forwarded-For` header, which a client
+  can fake.
 - **Deviations from the build prompt:** soroban-sdk 28 instead of 30 (OpenZeppelin
   and the verifier require it); Vite instead of Next.js.
 - **Timing:** written on Dec 12, before the hackathon's Dec 14 start.

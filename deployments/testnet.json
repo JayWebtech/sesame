@@ -37,6 +37,16 @@
       "auds": [
         "sesame-wallet-dev"
       ]
+    },
+    {
+      "provider": "google",
+      "name": "Google",
+      "iss": "https://accounts.google.com",
+      "issuerHash": "0433115325f74de54e981341694dfbf5dc31e8856ac1f74d75557d5a889fd5a6",
+      "isTest": false,
+      "auds": [
+        "973872870030-4tf4lbi7eitgn1db5sqvh7lc140mg0kq.apps.googleusercontent.com"
+      ]
     }
   ],
   "readSource": "GAXX5Q32TNINGFHVOHDJMGQRKY5YRGKFC7IVV53AVPBSSI5446OPA4QP"

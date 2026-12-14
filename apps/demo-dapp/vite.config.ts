@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: process.env.DAPP_BASE ?? "/", // "/dapp/" when hosted (scripts/serve.sh)
   envDir: "../..",
   server: { host: process.env.BIND_HOST, port: Number(process.env.DAPP_PORT ?? 3001), strictPort: true },
   build: { target: "esnext" },
